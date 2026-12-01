@@ -28,6 +28,12 @@ and adds the voice.js <script> tag to each page given (COMMIT the page too).
 pages. voice.js loads only the manifest of the site it is on, so no page
 downloads the whole site's list.
 
+--multilang (for pages that speak more than English, e.g. a trilingual
+picture book): each text is voiced by its own language — any kana -> Japanese
+(VOICES["ja"]), else any Han character -> Taiwanese Mandarin (VOICES["zh"]),
+else --voice. The clips still go to audio/en/ and the same manifest; the name
+is historical, voice.js and the worker only care about the text hash.
+
 Requires: edge-tts, ffmpeg.
 """
 import argparse, asyncio, hashlib, html, json, pathlib, re, shutil, sys
@@ -37,6 +43,10 @@ from gen_audio import phrase_hash, post
 VOICE = "en-US-AvaMultilingualNeural"   # warm, clear US female. Alternatives:
                                         # en-US-AndrewMultilingualNeural (male),
                                         # en-US-EmmaMultilingualNeural
+VOICES = {"ja": "ja-JP-NanamiNeural",      # --multilang only
+          "zh": "zh-TW-HsiaoChenNeural"}   # same voice as tools/gen_audio.py
+KANA = re.compile(r"[\u3040-\u30ff]")
+HAN = re.compile(r"[\u3400-\u9fff]")
 RATE = "-8%"            # a touch slower than natural; voice.js assumes this
                         # (CLIP_RATE there) when it honours each page's u.rate
 
@@ -80,6 +90,15 @@ def collect(targets):
     return sites, spoken
 
 
+def voice_for(text: str, default: str, multilang: bool) -> str:
+    if multilang:
+        if KANA.search(text):
+            return VOICES["ja"]
+        if HAN.search(text):
+            return VOICES["zh"]
+    return default
+
+
 def add_voice_tag(page: pathlib.Path) -> bool:
     """Load voice.js on the page (or bump its ?v= to the current file)."""
     ver = hashlib.sha1(VOICE_JS.read_bytes()).hexdigest()[:8]
@@ -112,6 +131,8 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("paths", nargs="+", help="pages or folders to voice")
     ap.add_argument("--voice", default=VOICE)
+    ap.add_argument("--multilang", action="store_true",
+                    help="voice Japanese / Chinese texts with their own voices")
     ap.add_argument("--jobs", type=int, default=4,
                     help="clips generated at once (edge-tts is network-bound)")
     args = ap.parse_args()
@@ -140,7 +161,7 @@ async def main():
         raw, dest = tmp / f"{h}.raw.mp3", OUT / f"{h}.mp3"
         async with gate:
             try:
-                await synth(text, raw, args.voice)
+                await synth(text, raw, voice_for(text, args.voice, args.multilang))
                 await asyncio.to_thread(post, raw, dest)
                 raw.unlink()
             except Exception as e:                   # noqa: BLE001
