@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://changhua-bilingual.org/schools/erlin/lessons/sugarcane/">
 <title>The Erlin Sugarcane Farmers' Incident · 二林蔗農事件繪本 · Erlin Elementary 二林國小</title>
-<meta name="description" content="A picture book by Erlin Elementary School on the 1925 Erlin Sugarcane Farmers' Incident — eight illustrated scenes with narration in Mandarin, English, and Japanese. 二林國小《二林蔗農事件：為權益而戰》繪本，八個插畫場景，可選擇中文、英文、日文朗讀。">
+<meta name="description" content="A picture book by Erlin Elementary School on the 1925 Erlin Sugarcane Farmers' Incident — eight illustrated scenes with narration in Mandarin, English, and Japanese, plus key words, a matching game, and a quiz. 二林國小《二林蔗農事件：為權益而戰》繪本，八個插畫場景，可選擇中文、英文、日文朗讀，另有單字、配對遊戲與小測驗。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="二林蔗農事件：為權益而戰 · The Erlin Sugarcane Farmers' Incident">
 <meta property="og:description" content="二林國小繪本，可選擇中文、英文、日文朗讀。A picture book you can listen to in Mandarin, English, or Japanese.">
@@ -164,6 +164,108 @@ body.has-bar{padding-bottom:96px;}
 .bk-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
 .bk-lb__x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer;}
 @media(prefers-reduced-motion:reduce){.bk-bar{transition:none;}.s{transition:none;}}
+
+/* ===== Learning zone ===== */
+body[data-lang="ja"] .g-zh,body:not([data-lang="ja"]) .g-ja{display:none!important;}
+.lz{background:linear-gradient(180deg,var(--green-soft) 0%,#fff 520px);padding:56px 0 40px;}
+@media(min-width:720px){.lz{padding:80px 0 56px;}}
+.lz__sub{font-size:19px;line-height:1.7;color:var(--ink-soft);}
+@media(min-width:720px){.lz__sub{font-size:21px;}}
+.lz__block{margin-top:46px;}
+.lz__h{display:flex;align-items:center;gap:14px;font-family:'Playfair Display','PingFang TC',serif;font-size:28px;font-weight:800;color:var(--green-deep);line-height:1.2;}
+@media(min-width:720px){.lz__h{font-size:34px;}}
+.lz__h b{width:44px;height:44px;border-radius:50%;background:var(--brick);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.lz__h small{display:block;font-family:'Inter','PingFang TC','Apple LiGothic Medium','Microsoft JhengHei',sans-serif;font-size:17px;font-weight:600;color:var(--ink-soft);margin-top:4px;}
+@media(min-width:720px){.lz__h small{font-size:19px;}}
+.lz__tip{font-size:18px;color:var(--ink-soft);margin-top:10px;line-height:1.6;}
+@media(min-width:720px){.lz__tip{font-size:20px;}}
+.vgrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px;}
+@media(min-width:680px){.vgrid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1000px){.vgrid{grid-template-columns:repeat(3,1fr);}}
+.vc{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 20px 20px;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s,border-color .25s;}
+.vc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brick-soft);}
+.vc__top{display:flex;align-items:center;gap:10px;}
+.vc__w{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;color:var(--brick-deep);line-height:1.1;}
+.vc__pos{font-size:14px;font-weight:700;color:var(--green-deep);background:var(--green-soft);border-radius:99px;padding:3px 10px;}
+.vc__ipa{font-size:17px;color:var(--ink-soft);margin-top:6px;}
+.vc__g{font-size:21px;font-weight:700;color:var(--ink);margin-top:4px;}
+@media(min-width:720px){.vc__g{font-size:22px;}}
+.vc__ex{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--line);}
+.vc__en{font-size:19px;line-height:1.55;color:var(--ink);}
+@media(min-width:720px){.vc__en{font-size:21px;}}
+.vc__tr{font-size:17px;line-height:1.6;color:var(--ink-soft);margin-top:4px;}
+@media(min-width:720px){.vc__tr{font-size:19px;}}
+.say{margin-left:auto;width:48px;height:48px;border-radius:50%;border:2px solid var(--brick-soft);background:var(--cream);font-size:21px;line-height:1;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform .2s,border-color .2s;}
+.say:hover{transform:scale(1.08);border-color:var(--brick);}
+.say--sm{width:40px;height:40px;font-size:17px;margin-left:0;}
+.qz__q .say--sm{margin-left:auto;}
+.say.ring{animation:sayRing .65s ease;}
+@keyframes sayRing{0%{box-shadow:0 0 0 0 rgba(181,67,46,.45);}100%{box-shadow:0 0 0 16px rgba(181,67,46,0);}}
+.mg{margin-top:16px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px 16px 20px;box-shadow:var(--shadow-sm);}
+@media(min-width:720px){.mg{padding:24px 26px 26px;}}
+.mg__top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.mg__score{font-size:19px;font-weight:700;color:var(--green-deep);}
+.mg__score b{color:var(--brick);font-size:24px;}
+.mg__reset{min-height:48px;padding:8px 18px;border-radius:99px;border:2px solid var(--green);background:#fff;color:var(--green-deep);font:inherit;font-size:17px;font-weight:700;cursor:pointer;}
+.mg__reset:hover{background:var(--green-soft);}
+.mg__board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+@media(min-width:720px){.mg__board{gap:20px;}}
+.mg__col{display:flex;flex-direction:column;gap:10px;}
+.gt{min-height:56px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:var(--cream);font:inherit;font-size:19px;font-weight:700;color:var(--green-deep);cursor:pointer;transition:transform .18s,border-color .18s,background .18s,opacity .3s;word-break:break-word;}
+@media(min-width:720px){.gt{font-size:21px;}}
+.gt--gl{background:#fff;color:var(--ink);font-weight:600;}
+.gt.sel{border-color:var(--brick);background:var(--brick-soft);color:var(--brick-deep);transform:scale(1.03);}
+.gt.done{border-color:#8fcca0;background:#e3f5ea;color:#1c6b40;opacity:.6;cursor:default;transform:none;}
+.gt.no{animation:gtShake .4s;border-color:#c0392b;}
+.gt.pop{animation:gtPop .45s;}
+@keyframes gtShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+@keyframes gtPop{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+.mg__done{display:none;margin-top:18px;text-align:center;font-size:21px;font-weight:700;color:var(--brick-deep);}
+.mg__done.show{display:block;}
+.qz-list{display:flex;flex-direction:column;gap:18px;margin-top:20px;}
+.qz{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 18px 20px;box-shadow:var(--shadow-sm);}
+@media(min-width:720px){.qz{padding:22px 26px 24px;}}
+.qz__q{display:flex;align-items:flex-start;gap:10px;font-size:20px;font-weight:700;color:var(--ink);line-height:1.45;}
+@media(min-width:720px){.qz__q{font-size:23px;}}
+.qz__n{font-family:'Playfair Display',serif;color:var(--brick);flex-shrink:0;}
+.qz__hint{font-size:17px;color:var(--ink-soft);margin:6px 0 14px;line-height:1.6;}
+@media(min-width:720px){.qz__hint{font-size:19px;}}
+.qz__opts{display:grid;grid-template-columns:1fr;gap:10px;}
+@media(min-width:680px){.qz__opts{grid-template-columns:1fr 1fr;}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:58px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;font:inherit;font-size:19px;line-height:1.4;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .2s;}
+@media(min-width:720px){.opt{font-size:21px;}}
+.opt:hover{border-color:var(--brick);transform:translateY(-1px);}
+.opt .key{width:34px;height:34px;border-radius:50%;background:var(--green-soft);color:var(--green-deep);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.qz.answered .opt{cursor:default;transform:none;}
+.qz.answered .opt:not(.ok):not(.bad){opacity:.55;}
+.opt.ok{border-color:var(--green);background:#e3f5ea;}
+.opt.ok .key{background:var(--green);color:#fff;}
+.opt.bad{border-color:#c0392b;background:#fbe4e1;}
+.opt.bad .key{background:#c0392b;color:#fff;}
+.qz__fb{display:none;margin-top:14px;border-radius:14px;padding:12px 16px;font-size:18px;line-height:1.6;}
+@media(min-width:720px){.qz__fb{font-size:20px;}}
+.qz__fb.show{display:block;}
+.qz__fb.ok{background:#e3f5ea;color:#1c4a2b;}
+.qz__fb.no{background:#fbe4e1;color:#7a2a1b;}
+.fb-res{display:none;font-weight:800;}
+.qz__fb.ok .fb-res--ok,.qz__fb.no .fb-res--no{display:block;}
+.fb-en{display:block;font-weight:600;margin-top:4px;}
+.fb-tr{display:block;}
+.qz-result{display:none;margin-top:26px;text-align:center;background:var(--cream);border:1.5px solid var(--line);border-radius:22px;padding:26px 18px;}
+.qz-result.show{display:block;}
+.qz-result__n{font-family:'Playfair Display',serif;font-size:48px;font-weight:800;color:var(--green-deep);}
+.qz-result__n b{color:var(--brick);}
+.qz-result__m{display:none;font-size:21px;font-weight:700;color:var(--brick-deep);margin:6px 0 16px;}
+.qz-result__m.show{display:block;}
+.cf{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;z-index:95;pointer-events:none;animation:cfFall 1.6s cubic-bezier(.3,.6,.5,1) forwards;}
+@keyframes cfFall{to{transform:translateY(105vh) rotate(540deg);opacity:.2;}}
+.bk-toc__list a.toc-learn{border-color:var(--brick);color:var(--brick-deep);}
+.bk-toc__list a.toc-learn b{background:var(--brick);color:#fff;}
+.bk-end__go{margin-top:18px;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:10px 24px;border-radius:99px;background:var(--green);color:#fff;font-size:19px;font-weight:700;box-shadow:var(--shadow-sm);}
+.bk-end__go:hover{color:#fff;background:var(--green-deep);}
+.bk-close{text-align:center;padding:10px 0 40px;}
+@media(prefers-reduced-motion:reduce){.cf{display:none;}.gt,.vc,.opt{transition:none;}}
+
 </style>
 </head>
 <body data-lang="zh">
@@ -189,7 +291,7 @@ body.has-bar{padding-bottom:96px;}
 </div>
 <div class="bk-cover"><button class="bk-cover__img" type="button" aria-label="放大封面 Enlarge cover"><img src="img/01-820.jpg" srcset="img/01-820.jpg 820w, img/01.jpg 1188w" sizes="(min-width:900px) 330px, 104px" width="1188" height="1660" alt="封面：白袍醫師站在蔗田中，遠方是糖廠 · Cover: a doctor in a white coat in a sugarcane field, a sugar factory in the distance" data-full="img/01.jpg"></button><div class="bk-credit"><b>By CHIA-WEN CHANG</b><br>彰化縣二林國小 · 二林蔗農事件紀念館<br>【百年蔗鄉計畫】二林蔗農事件百年紀念刊物</div></div>
 </div>
-<nav class="bk-toc" aria-label="Contents"><div class="bk-toc__h">目錄 · Contents · 目次</div><div class="bk-toc__list"><a href="#p1"><b>1</b><span data-ui="zh">日治時期</span><span data-ui="en">Colonial era</span><span data-ui="ja">日本統治時代</span></a><a href="#p2"><b>2</b><span data-ui="zh">1924.4</span><span data-ui="en">1924.4</span><span data-ui="ja">1924.4</span></a><a href="#p3"><b>3</b><span data-ui="zh">1925.6.28</span><span data-ui="en">1925.6.28</span><span data-ui="ja">1925.6.28</span></a><a href="#p4"><b>4</b><span data-ui="zh">1925.10</span><span data-ui="en">1925.10</span><span data-ui="ja">1925.10</span></a><a href="#p5"><b>5</b><span data-ui="zh">1925.10.22</span><span data-ui="en">1925.10.22</span><span data-ui="ja">1925.10.22</span></a><a href="#p6"><b>6</b><span data-ui="zh">1925.10.23</span><span data-ui="en">1925.10.23</span><span data-ui="ja">1925.10.23</span></a><a href="#p7"><b>7</b><span data-ui="zh">1925–1927</span><span data-ui="en">1925–1927</span><span data-ui="ja">1925–1927</span></a><a href="#p8"><b>8</b><span data-ui="zh">1927 →</span><span data-ui="en">1927 →</span><span data-ui="ja">1927 →</span></a></div></nav>
+<nav class="bk-toc" aria-label="Contents"><div class="bk-toc__h">目錄 · Contents · 目次</div><div class="bk-toc__list"><a href="#p1"><b>1</b><span data-ui="zh">日治時期</span><span data-ui="en">Colonial era</span><span data-ui="ja">日本統治時代</span></a><a href="#p2"><b>2</b><span data-ui="zh">1924.4</span><span data-ui="en">1924.4</span><span data-ui="ja">1924.4</span></a><a href="#p3"><b>3</b><span data-ui="zh">1925.6.28</span><span data-ui="en">1925.6.28</span><span data-ui="ja">1925.6.28</span></a><a href="#p4"><b>4</b><span data-ui="zh">1925.10</span><span data-ui="en">1925.10</span><span data-ui="ja">1925.10</span></a><a href="#p5"><b>5</b><span data-ui="zh">1925.10.22</span><span data-ui="en">1925.10.22</span><span data-ui="ja">1925.10.22</span></a><a href="#p6"><b>6</b><span data-ui="zh">1925.10.23</span><span data-ui="en">1925.10.23</span><span data-ui="ja">1925.10.23</span></a><a href="#p7"><b>7</b><span data-ui="zh">1925–1927</span><span data-ui="en">1925–1927</span><span data-ui="ja">1925–1927</span></a><a href="#p8"><b>8</b><span data-ui="zh">1927 →</span><span data-ui="en">1927 →</span><span data-ui="ja">1927 →</span></a><a href="#learn" class="toc-learn"><b>✎</b><span data-ui="zh">單字・遊戲・測驗</span><span data-ui="en">Words · Game · Quiz</span><span data-ui="ja">単語・ゲーム・クイズ</span></a></div></nav>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="scenes">
@@ -279,12 +381,113 @@ body.has-bar{padding-bottom:96px;}
 <figure class="bk-end__fig"><button type="button" aria-label="放大插畫 Enlarge illustration"><img src="img/10-820.jpg" srcset="img/10-820.jpg 820w, img/10.jpg 1188w" sizes="(min-width:720px) 520px, 100vw" width="1188" height="1660" alt="日出下的大樹與田野，一個小女孩望向遠方 · A tree and open field at sunrise, a small girl looking toward the light" data-full="img/10.jpg" loading="lazy" decoding="async"></button></figure>
 <div class="bk-end__t"><span data-ui="zh">完</span><span data-ui="en">The End</span><span data-ui="ja">おわり</span></div>
 <p class="bk-end__b"><span data-ui="zh">謝謝你聽完二林蔗農的故事。</span><span data-ui="en">Thank you for listening to the story of the Erlin sugarcane farmers.</span><span data-ui="ja">二林のサトウキビ農家の物語を聞いてくれて、ありがとうございました。</span></p>
+<a class="bk-end__go" href="#learn">✎ <span data-ui="zh">來學單字、玩配對、做小測驗</span><span data-ui="en">Learn the words and take the quiz</span><span data-ui="ja">単語・ゲーム・クイズに挑戦</span> ↓</a>
+</div>
+</div></section>
+
+<section class="lz" id="learn"><div class="wrap">
+<div class="sec__title">Learn the Words</div>
+<div class="sec__title-zh"><span class="g-zh">學英文：單字・配對遊戲・小測驗</span><span class="g-ja">英語を学ぼう：単語・マッチング・クイズ</span></div>
+<div class="sec__rule"></div>
+<p class="lz__sub">Nine key words from the story, a matching game, and a five-question quiz. Tap 🔊 to listen.<br><span class="g-zh">故事裡的九個關鍵字、配對遊戲和五題小測驗。點 🔊 聽發音。</span><span class="g-ja">物語に出てくる9つの単語、マッチングゲーム、5問のクイズ。🔊 を押すと発音が聞けます。</span></p>
+
+<div class="lz__block"><h3 class="lz__h"><b>1</b><span>Key Words <small><span class="g-zh">關鍵單字</span><span class="g-ja">キーワード</span></small></span></h3>
+<div class="vgrid"><div class="vc">
+<div class="vc__top"><span class="vc__w" lang="en">sugarcane</span><span class="vc__pos">n.</span><button class="say" type="button" data-say="sugarcane" aria-label="Listen to sugarcane">🔊</button></div>
+<div class="vc__ipa">/ˈʃʊɡɚˌkeɪn/</div>
+<div class="vc__g"><span class="g-zh">甘蔗</span><span class="g-ja">サトウキビ</span></div>
+<div class="vc__ex"><button class="say say--sm" type="button" data-say="Many farmers in Erlin grew sugarcane." aria-label="Listen to the example">🔊</button><div><div class="vc__en" lang="en">Many farmers in Erlin grew sugarcane.</div><div class="vc__tr"><span class="g-zh">許多二林的農民種甘蔗。</span><span class="g-ja">二林の多くの農家がサトウキビを育てていました。</span></div></div></div>
+</div><div class="vc">
+<div class="vc__top"><span class="vc__w" lang="en">scale</span><span class="vc__pos">n.</span><button class="say" type="button" data-say="scale" aria-label="Listen to scale">🔊</button></div>
+<div class="vc__ipa">/skeɪl/</div>
+<div class="vc__g"><span class="g-zh">秤；磅秤</span><span class="g-ja">秤（はかり）</span></div>
+<div class="vc__ex"><button class="say say--sm" type="button" data-say="The farmers did not trust the company&#x27;s scale." aria-label="Listen to the example">🔊</button><div><div class="vc__en" lang="en">The farmers did not trust the company&#x27;s scale.</div><div class="vc__tr"><span class="g-zh">蔗農不相信會社的磅秤。</span><span class="g-ja">農家は会社の秤を信用していませんでした。</span></div></div></div>
+</div><div class="vc">
+<div class="vc__top"><span class="vc__w" lang="en">fair</span><span class="vc__pos">adj.</span><button class="say" type="button" data-say="fair" aria-label="Listen to fair">🔊</button></div>
+<div class="vc__ipa">/fɛr/</div>
+<div class="vc__g"><span class="g-zh">公平的</span><span class="g-ja">公平な</span></div>
+<div class="vc__ex"><button class="say say--sm" type="button" data-say="The farmers wanted a fair price." aria-label="Listen to the example">🔊</button><div><div class="vc__en" lang="en">The farmers wanted a fair price.</div><div class="vc__tr"><span class="g-zh">蔗農想要公平的價格。</span><span class="g-ja">農家は公平な価格を求めました。</span></div></div></div>
+</div><div class="vc">
+<div class="vc__top"><span class="vc__w" lang="en">negotiate</span><span class="vc__pos">v.</span><button class="say" type="button" data-say="negotiate" aria-label="Listen to negotiate">🔊</button></div>
+<div class="vc__ipa">/nɪˈɡoʊʃiˌeɪt/</div>
+<div class="vc__g"><span class="g-zh">談判；交涉</span><span class="g-ja">交渉する</span></div>
+<div class="vc__ex"><button class="say say--sm" type="button" data-say="Dr. Lee negotiated with the sugar company." aria-label="Listen to the example">🔊</button><div><div class="vc__en" lang="en">Dr. Lee negotiated with the sugar company.</div><div class="vc__tr"><span class="g-zh">李應章醫師和製糖會社交涉。</span><span class="g-ja">李応章医師は製糖会社と交渉しました。</span></div></div></div>
+</div><div class="vc">
+<div class="vc__top"><span class="vc__w" lang="en">association</span><span class="vc__pos">n.</span><button class="say" type="button" data-say="association" aria-label="Listen to association">🔊</button></div>
+<div class="vc__ipa">/əˌsoʊsiˈeɪʃən/</div>
+<div class="vc__g"><span class="g-zh">組合；協會</span><span class="g-ja">組合；協会</span></div>
+<div class="vc__ex"><button class="say say--sm" type="button" data-say="The farmers formed an association in 1925." aria-label="Listen to the example">🔊</button><div><div class="vc__en" lang="en">The farmers formed an association in 1925.</div><div class="vc__tr"><span class="g-zh">蔗農在1925年成立了組合。</span><span class="g-ja">農家は1925年に組合を作りました。</span></div></div></div>
+</div><div class="vc">
+<div class="vc__top"><span class="vc__w" lang="en">demand</span><span class="vc__pos">n.</span><button class="say" type="button" data-say="demand" aria-label="Listen to demand">🔊</button></div>
+<div class="vc__ipa">/dɪˈmænd/</div>
+<div class="vc__g"><span class="g-zh">要求</span><span class="g-ja">要求</span></div>
+<div class="vc__ex"><button class="say say--sm" type="button" data-say="The association made five demands." aria-label="Listen to the example">🔊</button><div><div class="vc__en" lang="en">The association made five demands.</div><div class="vc__tr"><span class="g-zh">組合提出了五項要求。</span><span class="g-ja">組合は5つの要求を出しました。</span></div></div></div>
+</div><div class="vc">
+<div class="vc__top"><span class="vc__w" lang="en">arrest</span><span class="vc__pos">v.</span><button class="say" type="button" data-say="arrest" aria-label="Listen to arrest">🔊</button></div>
+<div class="vc__ipa">/əˈrɛst/</div>
+<div class="vc__g"><span class="g-zh">逮捕</span><span class="g-ja">逮捕する</span></div>
+<div class="vc__ex"><button class="say say--sm" type="button" data-say="The police arrested 93 people." aria-label="Listen to the example">🔊</button><div><div class="vc__en" lang="en">The police arrested 93 people.</div><div class="vc__tr"><span class="g-zh">警察逮捕了93人。</span><span class="g-ja">警察は93人を逮捕しました。</span></div></div></div>
+</div><div class="vc">
+<div class="vc__top"><span class="vc__w" lang="en">protest</span><span class="vc__pos">n.</span><button class="say" type="button" data-say="protest" aria-label="Listen to protest">🔊</button></div>
+<div class="vc__ipa">/ˈproʊˌtɛst/</div>
+<div class="vc__g"><span class="g-zh">抗議；抗爭</span><span class="g-ja">抗議</span></div>
+<div class="vc__ex"><button class="say say--sm" type="button" data-say="Farmers across Taiwan joined peaceful protests." aria-label="Listen to the example">🔊</button><div><div class="vc__en" lang="en">Farmers across Taiwan joined peaceful protests.</div><div class="vc__tr"><span class="g-zh">全台灣的農民加入了和平的抗爭。</span><span class="g-ja">台湾中の農民が平和的な抗議に加わりました。</span></div></div></div>
+</div><div class="vc">
+<div class="vc__top"><span class="vc__w" lang="en">rights</span><span class="vc__pos">n.</span><button class="say" type="button" data-say="rights" aria-label="Listen to rights">🔊</button></div>
+<div class="vc__ipa">/raɪts/</div>
+<div class="vc__g"><span class="g-zh">權利；權益</span><span class="g-ja">権利</span></div>
+<div class="vc__ex"><button class="say say--sm" type="button" data-say="The farmers stood up for their rights." aria-label="Listen to the example">🔊</button><div><div class="vc__en" lang="en">The farmers stood up for their rights.</div><div class="vc__tr"><span class="g-zh">蔗農為自己的權益挺身而出。</span><span class="g-ja">農家は自分たちの権利のために立ち上がりました。</span></div></div></div>
+</div></div></div>
+
+<div class="lz__block"><h3 class="lz__h"><b>2</b><span>Matching Game <small><span class="g-zh">配對遊戲</span><span class="g-ja">マッチングゲーム</span></small></span></h3>
+<p class="lz__tip">Tap an English word, then tap its meaning. <span class="g-zh">先點英文單字，再點它的中文意思。</span><span class="g-ja">英単語を押してから、その意味を押そう。</span></p>
+<div class="mg">
+<div class="mg__top"><div class="mg__score">Matched <span class="g-zh">配對成功</span><span class="g-ja">マッチ</span>：<b id="mgScore">0</b> / 9</div><button class="mg__reset" type="button" id="mgReset">↻ Play again <span class="g-zh">再玩一次</span><span class="g-ja">もう一度</span></button></div>
+<div class="mg__board"><div class="mg__col" id="mgEn"></div><div class="mg__col" id="mgGl"></div></div>
+<div class="mg__done" id="mgDone">🎉 Great job! <span class="g-zh">全部配對成功，太棒了！</span><span class="g-ja">全部できました！すごい！</span></div>
+</div></div>
+
+<div class="lz__block"><h3 class="lz__h"><b>3</b><span>Story Quiz <small><span class="g-zh">故事小測驗</span><span class="g-ja">ストーリークイズ</span></small></span></h3>
+<div class="qz-list"><div class="qz" data-ans="B">
+<div class="qz__q"><span class="qz__n">Q1.</span><span lang="en">Under the old system, who decided the price of sugarcane?</span><button class="say say--sm" type="button" data-say="Under the old system, who decided the price of sugarcane?" aria-label="Listen to the question">🔊</button></div>
+<div class="qz__hint"><span class="g-zh">舊制度下，甘蔗的價格由誰決定？</span><span class="g-ja">古い制度では、サトウキビの価格はだれが決めましたか？</span></div>
+<div class="qz__opts"><button class="opt" type="button"><span class="key">A</span><span lang="en">The farmers</span></button><button class="opt" type="button" data-ok><span class="key">B</span><span lang="en">The sugar company</span></button><button class="opt" type="button"><span class="key">C</span><span lang="en">The village head</span></button><button class="opt" type="button"><span class="key">D</span><span lang="en">The police</span></button></div>
+<div class="qz__fb"><span class="fb-res fb-res--ok">✓ Correct! <span class="g-zh">答對了！</span><span class="g-ja">正解！</span></span><span class="fb-res fb-res--no">✗ The answer is B. <span class="g-zh">答案是 B。</span><span class="g-ja">正解は B。</span></span><span class="fb-en" lang="en">The sugar company set the price, not the farmers.</span><span class="fb-tr"><span class="g-zh">「原料採收區域制度」規定價格由製糖會社決定，蔗農沒有決定權。</span><span class="g-ja">「原料採集区域制度」では価格を製糖会社が決め、農家には決める権利がありませんでした。</span></span></div>
+</div><div class="qz" data-ans="C">
+<div class="qz__q"><span class="qz__n">Q2.</span><span lang="en">Why did sugarcane farmers often lose money?</span><button class="say say--sm" type="button" data-say="Why did sugarcane farmers often lose money?" aria-label="Listen to the question">🔊</button></div>
+<div class="qz__hint"><span class="g-zh">為什麼蔗農常常吃虧？</span><span class="g-ja">なぜサトウキビ農家はよく損をしたのですか？</span></div>
+<div class="qz__opts"><button class="opt" type="button"><span class="key">A</span><span lang="en">The weather was too hot.</span></button><button class="opt" type="button"><span class="key">B</span><span lang="en">Nobody wanted sugarcane.</span></button><button class="opt" type="button" data-ok><span class="key">C</span><span lang="en">Prices were low and the scales were not accurate.</span></button><button class="opt" type="button"><span class="key">D</span><span lang="en">They grew too much rice.</span></button></div>
+<div class="qz__fb"><span class="fb-res fb-res--ok">✓ Correct! <span class="g-zh">答對了！</span><span class="g-ja">正解！</span></span><span class="fb-res fb-res--no">✗ The answer is C. <span class="g-zh">答案是 C。</span><span class="g-ja">正解は C。</span></span><span class="fb-en" lang="en">Low prices and unfair scales hurt the farmers.</span><span class="fb-tr"><span class="g-zh">收購價太低、磅秤又不準，所以蔗農常吃虧。</span><span class="g-ja">買い取り価格が低く、秤も不正確だったからです。</span></span></div>
+</div><div class="qz" data-ans="D">
+<div class="qz__q"><span class="qz__n">Q3.</span><span lang="en">When was the Erlin Sugarcane Farmers&#x27; Association founded?</span><button class="say say--sm" type="button" data-say="When was the Erlin Sugarcane Farmers&#x27; Association founded?" aria-label="Listen to the question">🔊</button></div>
+<div class="qz__hint"><span class="g-zh">二林蔗農組合是什麼時候成立的？</span><span class="g-ja">二林蔗農組合はいつ設立されましたか？</span></div>
+<div class="qz__opts"><button class="opt" type="button"><span class="key">A</span><span lang="en">April 1924</span></button><button class="opt" type="button"><span class="key">B</span><span lang="en">October 1925</span></button><button class="opt" type="button"><span class="key">C</span><span lang="en">July 1927</span></button><button class="opt" type="button" data-ok><span class="key">D</span><span lang="en">June 28, 1925</span></button></div>
+<div class="qz__fb"><span class="fb-res fb-res--ok">✓ Correct! <span class="g-zh">答對了！</span><span class="g-ja">正解！</span></span><span class="fb-res fb-res--no">✗ The answer is D. <span class="g-zh">答案是 D。</span><span class="g-ja">正解は D。</span></span><span class="fb-en" lang="en">The association was founded on June 28, 1925.</span><span class="fb-tr"><span class="g-zh">1925年6月28日，二林蔗農組合正式成立。</span><span class="g-ja">1925年6月28日に正式に設立されました。</span></span></div>
+</div><div class="qz" data-ans="A">
+<div class="qz__q"><span class="qz__n">Q4.</span><span lang="en">What happened on October 22, 1925?</span><button class="say say--sm" type="button" data-say="What happened on October 22, 1925?" aria-label="Listen to the question">🔊</button></div>
+<div class="qz__hint"><span class="g-zh">1925年10月22日發生了什麼事？</span><span class="g-ja">1925年10月22日に何が起きましたか？</span></div>
+<div class="qz__opts"><button class="opt" type="button" data-ok><span class="key">A</span><span lang="en">Farmers and police clashed in a sugarcane field.</span></button><button class="opt" type="button"><span class="key">B</span><span lang="en">The association was founded.</span></button><button class="opt" type="button"><span class="key">C</span><span lang="en">Dr. Lee went to prison.</span></button><button class="opt" type="button"><span class="key">D</span><span lang="en">The farmers got a fair price.</span></button></div>
+<div class="qz__fb"><span class="fb-res fb-res--ok">✓ Correct! <span class="g-zh">答對了！</span><span class="g-ja">正解！</span></span><span class="fb-res fb-res--no">✗ The answer is A. <span class="g-zh">答案是 A。</span><span class="g-ja">正解は A。</span></span><span class="fb-en" lang="en">Farmers and police clashed in Xie Cai&#x27;s sugarcane field.</span><span class="fb-tr"><span class="g-zh">在謝才的蔗園，農民和警察發生了衝突。</span><span class="g-ja">謝才氏のサトウキビ畑で、農民と警察が衝突しました。</span></span></div>
+</div><div class="qz" data-ans="B">
+<div class="qz__q"><span class="qz__n">Q5.</span><span lang="en">After the incident, how did farmers across Taiwan fight for their rights?</span><button class="say say--sm" type="button" data-say="After the incident, how did farmers across Taiwan fight for their rights?" aria-label="Listen to the question">🔊</button></div>
+<div class="qz__hint"><span class="g-zh">事件之後，全台灣的農民用什麼方式爭取權益？</span><span class="g-ja">事件の後、台湾中の農民はどのように権利を求めましたか？</span></div>
+<div class="qz__opts"><button class="opt" type="button"><span class="key">A</span><span lang="en">With swords</span></button><button class="opt" type="button" data-ok><span class="key">B</span><span lang="en">Through peaceful protests</span></button><button class="opt" type="button"><span class="key">C</span><span lang="en">By moving to Japan</span></button><button class="opt" type="button"><span class="key">D</span><span lang="en">By selling their land</span></button></div>
+<div class="qz__fb"><span class="fb-res fb-res--ok">✓ Correct! <span class="g-zh">答對了！</span><span class="g-ja">正解！</span></span><span class="fb-res fb-res--no">✗ The answer is B. <span class="g-zh">答案是 B。</span><span class="g-ja">正解は B。</span></span><span class="fb-en" lang="en">They fought for their rights through non-violent protests.</span><span class="fb-tr"><span class="g-zh">全台農民透過非暴力抗爭，爭取合理的權益。</span><span class="g-ja">非暴力の抗議によって、正当な権利を求めました。</span></span></div>
+</div></div>
+<div class="qz-result" id="qzResult"><div class="qz-result__n"><b id="qzScore">0</b> / 5</div>
+<div class="qz-result__m" data-min="5">Perfect! <span class="g-zh">全對，太厲害了！</span><span class="g-ja">満点！すごい！</span></div>
+<div class="qz-result__m" data-min="3">Great job! <span class="g-zh">很棒！再接再厲！</span><span class="g-ja">よくできました！</span></div>
+<div class="qz-result__m" data-min="0">Nice try! <span class="g-zh">再聽一次故事，然後再試試看！</span><span class="g-ja">もう一度お話を聞いて、またチャレンジしよう！</span></div>
+<button class="mg__reset" type="button" id="qzReset">↻ Try again <span class="g-zh">重新作答</span><span class="g-ja">もう一度</span></button></div>
+</div>
+</div></section>
+
+<section class="bk-close"><div class="wrap">
 <div class="bk-end__btns">
 <a class="player-link" href="#top"><span class="player-link__icon">↑</span><span class="player-link__text"><strong><span data-ui="zh">回到第一頁</span><span data-ui="en">Back to page 1</span><span data-ui="ja">最初のページへ</span></strong><span>選擇其他語言再聽一次 · Listen again in another language</span></span></a>
 <a class="player-link" href="/schools/erlin/lessons/"><span class="player-link__icon">←</span><span class="player-link__text"><strong>Back to Lessons</strong><span>回到課程總覽</span></span></a>
 </div>
 <p class="bk-note"><span data-ui="zh">繪本：CHIA-WEN CHANG 編製（彰化縣二林國小）。朗讀為 AI 合成語音。</span><span data-ui="en">Picture book by CHIA-WEN CHANG, Erlin Elementary School. Narration uses AI-generated voices.</span><span data-ui="ja">絵本：CHIA-WEN CHANG 編（彰化県二林国民小学）。朗読は AI 合成音声です。</span></p>
-</div>
 </div></section>
 
 <div class="bk-bar" role="region" aria-label="Audio player">
@@ -439,7 +642,112 @@ body.has-bar{padding-bottom:96px;}
 
   if (synth) { synth.getVoices(); if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {}; }
   window.addEventListener('pagehide', function () { if (synth) synth.cancel(); });
+  window.erlinBook = {stop: function () { if (st.playing) stop(); }, voice: voiceFor};
   paint();
+})();
+</script>
+<script>
+(function(){
+  var synth = window.speechSynthesis, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function speak(t, btn) {
+    if (window.erlinBook) window.erlinBook.stop();
+    if (btn) { btn.classList.remove('ring'); void btn.offsetWidth; btn.classList.add('ring'); }
+    if (!synth || !window.SpeechSynthesisUtterance || !t) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.92;
+    var v = window.erlinBook && window.erlinBook.voice('en-US'); if (v) u.voice = v;
+    synth.speak(u);
+  }
+  [].forEach.call(document.querySelectorAll('.lz .say'), function (b) { b.addEventListener('click', function () { speak(b.getAttribute('data-say'), b); }); });
+  function confetti(n) {
+    if (reduce) return;
+    var colors = ['#B5432E', '#2E7D46', '#F2C14E', '#F7E4DC', '#7A2A1B', '#8fcca0'];
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement('div'); d.className = 'cf';
+      d.style.left = (Math.random() * 100) + 'vw'; d.style.background = colors[i % colors.length];
+      d.style.animationDelay = (Math.random() * .35) + 's'; d.style.animationDuration = (1.2 + Math.random() * .9) + 's';
+      document.body.appendChild(d); setTimeout(function (el) { return function () { el.remove(); }; }(d), 2600);
+    }
+  }
+  function gl() { return document.body.getAttribute('data-lang') === 'ja' ? 'ja' : 'zh'; }
+
+  /* ---- matching game ---- */
+  var WORDS = [{"en": "sugarcane", "zh": "甘蔗", "ja": "サトウキビ"}, {"en": "scale", "zh": "磅秤", "ja": "秤"}, {"en": "fair", "zh": "公平的", "ja": "公平な"}, {"en": "negotiate", "zh": "交涉", "ja": "交渉する"}, {"en": "association", "zh": "組合", "ja": "組合"}, {"en": "demand", "zh": "要求", "ja": "要求"}, {"en": "arrest", "zh": "逮捕", "ja": "逮捕する"}, {"en": "protest", "zh": "抗議", "ja": "抗議"}, {"en": "rights", "zh": "權益", "ja": "権利"}];
+  var enCol = document.getElementById('mgEn'), glCol = document.getElementById('mgGl');
+  var scoreEl = document.getElementById('mgScore'), doneEl = document.getElementById('mgDone');
+  var selEn = null, selGl = null, matched = 0;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function fx(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(function () { el.classList.remove(c); }, 500); }
+  function tile(w, isGl) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'gt' + (isGl ? ' gt--gl' : '');
+    b.setAttribute('data-k', w.en); b.textContent = isGl ? w[gl()] : w.en;
+    if (!isGl) b.setAttribute('lang', 'en');
+    b.addEventListener('click', function () { pick(b, isGl); });
+    return b;
+  }
+  function build() {
+    enCol.innerHTML = ''; glCol.innerHTML = ''; selEn = selGl = null; matched = 0;
+    scoreEl.textContent = '0'; doneEl.classList.remove('show');
+    shuffle(WORDS).forEach(function (w) { enCol.appendChild(tile(w, false)); });
+    shuffle(WORDS).forEach(function (w) { glCol.appendChild(tile(w, true)); });
+  }
+  function pick(b, isGl) {
+    if (b.classList.contains('done')) return;
+    if (isGl) { if (selGl) selGl.classList.remove('sel'); selGl = b; }
+    else { if (selEn) selEn.classList.remove('sel'); selEn = b; speak(b.getAttribute('data-k')); }
+    b.classList.add('sel');
+    if (!selEn || !selGl) return;
+    var e = selEn, g = selGl; selEn = selGl = null;
+    e.classList.remove('sel'); g.classList.remove('sel');
+    if (e.getAttribute('data-k') === g.getAttribute('data-k')) {
+      e.classList.add('done'); g.classList.add('done'); fx(e, 'pop'); fx(g, 'pop');
+      matched++; scoreEl.textContent = matched; confetti(14);
+      if (matched === WORDS.length) { doneEl.classList.add('show'); confetti(90); }
+    } else { fx(e, 'no'); fx(g, 'no'); }
+  }
+  if (enCol && glCol) {
+    build();
+    document.getElementById('mgReset').addEventListener('click', build);
+    new MutationObserver(function () {
+      [].forEach.call(glCol.children, function (b) { var k = b.getAttribute('data-k'); WORDS.forEach(function (w) { if (w.en === k) b.textContent = w[gl()]; }); });
+    }).observe(document.body, {attributes: true, attributeFilter: ['data-lang']});
+  }
+
+  /* ---- quiz ---- */
+  var qzs = [].slice.call(document.querySelectorAll('.qz')), res = document.getElementById('qzResult'), qsc = document.getElementById('qzScore');
+  function tally() {
+    var done = qzs.filter(function (q) { return q.classList.contains('answered'); }).length;
+    if (done < qzs.length) return;
+    var right = qzs.filter(function (q) { return q.classList.contains('right'); }).length, shown = false;
+    qsc.textContent = right;
+    [].forEach.call(res.querySelectorAll('.qz-result__m'), function (m) { var ok = !shown && right >= +m.getAttribute('data-min'); m.classList.toggle('show', ok); if (ok) shown = true; });
+    res.classList.add('show');
+    if (right === qzs.length) confetti(90);
+    setTimeout(function () { res.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); }, 500);
+  }
+  qzs.forEach(function (q) {
+    var fb = q.querySelector('.qz__fb');
+    [].forEach.call(q.querySelectorAll('.opt'), function (o) {
+      o.addEventListener('click', function () {
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        var good = o.hasAttribute('data-ok');
+        q.querySelector('.opt[data-ok]').classList.add('ok');
+        if (!good) o.classList.add('bad'); else { q.classList.add('right'); confetti(18); }
+        fb.classList.add('show', good ? 'ok' : 'no');
+        tally();
+      });
+    });
+  });
+  document.getElementById('qzReset').addEventListener('click', function () {
+    qzs.forEach(function (q) {
+      q.classList.remove('answered', 'right');
+      [].forEach.call(q.querySelectorAll('.opt'), function (o) { o.classList.remove('ok', 'bad'); });
+      q.querySelector('.qz__fb').classList.remove('show', 'ok', 'no');
+    });
+    res.classList.remove('show');
+    qzs[0].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  });
 })();
 </script>
 <script>(function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var sel='.bk-pick,.bk-cover,.bk-toc,.scene__body,.bk-end';var els=[].slice.call(document.querySelectorAll(sel));if(!els.length)return;els.forEach(function(el){el.classList.add('rvl');});if(!('IntersectionObserver'in window)){els.forEach(function(el){el.classList.add('in');});return;}var io=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);});},{threshold:0.05,rootMargin:'0px 0px -5% 0px'});els.forEach(function(el){io.observe(el);});})();</script>
