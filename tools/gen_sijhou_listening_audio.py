@@ -163,6 +163,50 @@ ISSUES["03"] = [
              "風大的早上，我們在室內舉行升旗典禮。")]},
 ]
 
+# Issue 04 — "Lukang Marathon" (test taken 2026-12-04).
+ISSUES["04"] = [
+    {"w": "marathon", "zh": "馬拉松", "pos": "n.", "ipa": "[ˈmɛrəˌθɑn]", "q": "Q1",
+     "ex": [("About two weeks ago, I participated in the Lukang marathon.",
+             "大約兩週前，我參加了鹿港馬拉松。"),
+            ("Our P.E. teacher says a marathon is 42 kilometers long.",
+             "體育老師說一場馬拉松有四十二公里長。")]},
+    {"w": "participate", "zh": "參加", "pos": "v.", "ipa": "[pɑrˈtɪsəˌpet]", "q": "—",
+     "ex": [("I look forward to participating in more races in the future.",
+             "我期待以後參加更多比賽。"),
+            ("Every class participates in the school sports day.",
+             "每個班級都要參加學校運動會。")]},
+    {"w": "wake up", "zh": "起床", "pos": "v.", "ipa": "[wek ʌp]", "q": "Q2",
+     "ex": [("The race started at 6:00 a.m., so I had to wake up around 4:00 a.m.",
+             "比賽早上六點開跑，所以我大約四點就得起床。"),
+            ("I wake up at six thirty and ride my bike to school.",
+             "我六點半起床，然後騎腳踏車上學。")]},
+    {"w": "drive", "zh": "開車、騎車（載人）", "pos": "v.", "ipa": "[draɪv]", "q": "Q3",
+     "ex": [("My friend and I drove from Yuanlin to Lukang, which took about 40 minutes.",
+             "我和朋友從員林騎到鹿港，大約花了四十分鐘。"),
+            ("It takes about 20 minutes to drive from Sijhou to Beidou.",
+             "從溪州到北斗大約要二十分鐘。")]},
+    {"w": "park", "zh": "停（車）", "pos": "v.", "ipa": "[pɑrk]", "q": "—",
+     "ex": [("We first had to find a place to park, which was very hard because there were so many people.",
+             "我們得先找地方停車，人太多了，非常難找。"),
+            ("Teachers park their scooters next to the school gate.",
+             "老師把機車停在校門口旁邊。")]},
+    {"w": "snack", "zh": "點心、零食", "pos": "n.", "ipa": "[snæk]", "q": "Q4",
+     "ex": [("We bought some small snacks for breakfast.",
+             "我們買了一些小點心當早餐。"),
+            ("We are not allowed to eat snacks during class.",
+             "上課時間不可以吃零食。")]},
+    {"w": "kilometer", "zh": "公里", "pos": "n.", "ipa": "[kɪˈlɑmətɚ]", "q": "Q5",
+     "ex": [("I did not run the full marathon, which is 42 kilometers.",
+             "我沒有跑全程馬拉松，全馬是四十二公里。"),
+            ("Sijhou Junior High is about two kilometers from the train station.",
+             "溪州國中離火車站大約兩公里。")]},
+    {"w": "medal", "zh": "獎牌", "pos": "n.", "ipa": "[ˈmɛdəl]", "q": "—",
+     "ex": [("After I completed the 5k, we were given medals and some food.",
+             "跑完五公里後，我們拿到獎牌和一些食物。"),
+            ("The winners of the sports day get a gold medal.",
+             "運動會的冠軍可以拿到金牌。")]},
+]
+
 
 def text_hash(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
