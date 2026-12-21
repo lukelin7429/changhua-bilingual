@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introduction to Yangming Junior High School</title>
+<meta name="description" content="Introduction to Yangming Junior High School, Changhua City: our school, our people, and our four pillars.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/schools/yangming-jhs/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/schools/yangming-jhs/favicon-192.png">
+<meta property="og:title" content="Introduction to Yangming Junior High School">
+<meta property="og:image" content="https://changhua-bilingual.org/schools/yangming-jhs/presentation/img/campus.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-deep:#0c2e6b; --blue:#1a4791; --blue-soft:#dbe3f0;
+  --olive:#c9c920; --red:#e63d2e;
+  --sun:#f0a722; --sun-soft:#feeed0; --sun-deep:#a06c10;
+  --ink:#1f2530; --ink-soft:#5a606e; --line:#e3dfca;
+  --bg:#f7f6f2; --white:#ffffff;
+  --shadow:0 14px 38px -16px rgba(12,46,107,.30);
+  --shadow-sm:0 6px 16px -6px rgba(12,46,107,.18);
+  --sans:'Inter','PingFang TC','Apple LiGothic Medium','Microsoft JhengHei',sans-serif;
+  --serif:'Playfair Display','PingFang TC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111;overflow:hidden;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1600px;height:900px;flex:none;transform-origin:center center;overflow:hidden;background:var(--bg)}
+.slide{position:absolute;inset:0;padding:64px 88px;background:var(--bg);opacity:0;visibility:hidden;
+  transform:translateX(60px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s linear .7s}
+.slide.prev{transform:translateX(-60px)}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s}
+/* entrance animations */
+.slide [data-a]{opacity:0;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 110ms + 200ms)}
+.slide [data-a="up"]{transform:translateY(34px)}
+.slide [data-a="left"]{transform:translateX(-46px)}
+.slide [data-a="right"]{transform:translateX(46px)}
+.slide [data-a="zoom"]{transform:scale(.9)}
+.slide.on [data-a]{opacity:1;transform:none}
+#stage.noanim .slide{transition:none!important}
+@media (prefers-reduced-motion:reduce){.slide,.slide [data-a]{transition:none!important;transform:none!important}}
+
+.kicker{font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun-deep)}
+.kicker .zh{text-transform:none;letter-spacing:.12em;margin-left:14px;font-weight:600}
+h2{font-family:var(--serif);font-size:62px;font-weight:700;line-height:1.1;color:var(--ink);margin-top:6px}
+.lead{font-size:28px;line-height:1.5;color:var(--ink-soft)}
+.pts{list-style:none;display:grid;gap:22px;margin-top:34px}
+.pts li{position:relative;padding-left:40px;font-size:29px;line-height:1.42}
+.pts li::before{content:"";position:absolute;left:4px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--sun)}
+.ph{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#ddd}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{font-size:19px;color:var(--ink-soft);margin-top:10px;line-height:1.4}
+.card{background:var(--white);border-radius:22px;box-shadow:var(--shadow-sm)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--sun);color:#fff;font-weight:800;font-size:30px}
+
+/* cover */
+.s-cover{padding:0;background:#0c2e6b}
+.s-cover .bgimg{position:absolute;inset:0;background:url(img/campus.jpg) center/cover;transform:scale(1.12);transition:transform 9s ease-out}
+.s-cover.on .bgimg{transform:scale(1)}
+.s-cover .scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,transparent 42%,rgba(10,20,42,.66) 100%)}
+.s-cover .logo{position:absolute;top:44px;right:60px;width:150px;background:rgba(255,255,255,.92);border-radius:20px;padding:12px}
+.s-cover .ttl{position:absolute;left:88px;right:88px;bottom:84px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.s-cover .ttl .k{font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd978}
+.s-cover .ttl h1{font-family:var(--serif);font-size:96px;line-height:1.04;font-weight:800;margin-top:10px}
+.s-cover .ttl .zh{font-size:34px;margin-top:14px;font-weight:600;letter-spacing:.1em}
+
+/* outline */
+.s-outline{background:var(--sun)}
+.s-outline h2{color:#fff}
+.ol{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+.ol .card{padding:34px 34px;height:250px;display:flex;flex-direction:column;justify-content:space-between}
+.ol .n{font-family:var(--serif);font-size:58px;font-weight:800;color:var(--sun)}
+.ol .t{font-size:34px;font-weight:700;line-height:1.2}
+
+/* about */
+.s-about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.s-about .facts{display:grid;gap:24px}
+.s-about .fact{padding:30px 36px;display:flex;gap:28px;align-items:center}
+.s-about .fact b{font-family:var(--serif);font-size:58px;color:var(--sun);min-width:150px}
+.s-about .fact span{font-size:28px;line-height:1.35}
+
+/* people */
+.s-person{display:grid;grid-template-columns:520px 1fr;gap:80px;align-items:center}
+.s-person .ph{height:740px}
+.s-person .role{font-size:26px;font-weight:700;color:var(--sun-deep);letter-spacing:.08em;text-transform:uppercase}
+.s-person .name{font-family:var(--serif);font-size:72px;font-weight:700;margin-top:12px;line-height:1.08}
+.s-person .zh{font-size:40px;color:var(--sun-deep);margin-top:16px;font-weight:600}
+.s-person .bio{font-size:27px;line-height:1.55;color:var(--ink-soft);margin-top:30px;max-width:780px}
+.lets{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:40px}
+.lets .ph{height:520px}
+.lets .n{font-size:34px;font-weight:700;margin-top:20px;text-align:center}
+.lets .s{font-size:24px;color:var(--ink-soft);text-align:center;margin-top:4px}
+
+/* pillars overview */
+.pill{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:40px}
+.pill .card{padding:34px 30px;height:520px;position:relative;overflow:hidden}
+.pill .card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:var(--sun-soft);z-index:0}
+.pill .card>*{position:relative;z-index:1}
+.pill .t{font-size:33px;font-weight:800;line-height:1.18;margin-top:28px}
+.pill .zh{font-size:21px;color:var(--sun-deep);margin-top:14px;line-height:1.55;letter-spacing:.06em}
+.pill .d{font-size:23px;color:var(--ink-soft);line-height:1.48;margin-top:20px}
+.motto{margin-top:34px;font-size:28px;font-style:italic;color:var(--ink)}
+.motto span{font-style:normal;color:var(--sun-deep);margin-left:20px;font-size:25px;letter-spacing:.12em}
+
+/* two-column pillar */
+.two{display:grid;grid-template-columns:1fr 760px;gap:64px;margin-top:28px;align-items:start}
+.two .ph{height:560px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px;margin-top:30px}
+.grid6 .ph{height:250px}
+.ph-todo{height:290px;border-radius:18px;background:var(--sun-soft);border:3px dashed #e8c27a;display:flex;align-items:center;justify-content:center;text-align:center;font-size:26px;color:var(--sun-deep);font-weight:600;line-height:1.4}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:30px}
+.stats .card{padding:22px 28px 26px}
+.stats b{display:block;font-family:var(--serif);font-size:84px;line-height:1;color:var(--sun)}
+.stats span{display:block;font-size:21px;line-height:1.38;margin-top:10px}
+.sci{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px}
+.sci .ph{height:330px}
+
+/* sports */
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:34px}
+.row3 .ph{height:360px}
+
+/* map */
+.s-map .ph{height:690px;margin-top:22px;background:#fff}
+.s-map .ph img{object-fit:contain}
+
+/* activities list */
+.acts{display:grid;gap:22px;margin-top:40px;max-width:1150px}
+.acts .card{display:flex;align-items:center;gap:30px;padding:28px 36px}
+.acts .card div{font-size:33px;font-weight:600}
+
+/* ahead */
+.ahead{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.ahead .card{display:flex;gap:28px;padding:36px 36px;align-items:flex-start;height:250px}
+.ahead .t{font-size:34px;font-weight:700}
+.ahead .d{font-size:25px;color:var(--ink-soft);margin-top:10px;line-height:1.45}
+.note{font-size:21px;color:var(--ink-soft);font-style:italic;margin-top:26px}
+
+/* thanks */
+.s-thanks{padding:0;background:var(--blue-deep);color:#fff}
+.s-thanks .bgimg{position:absolute;inset:0;background:url(img/campus.jpg) center/cover;opacity:.28;transform:scale(1.08);transition:transform 9s ease-out}
+.s-thanks.on .bgimg{transform:scale(1)}
+.s-thanks .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 120px 120px}
+.s-thanks h2{color:#fff;font-size:120px}
+.s-thanks p{font-size:38px;margin-top:22px;color:#ffe3a3}
+.s-thanks .cb-credit{position:absolute;left:0;right:0;bottom:0}
+
+/* chrome */
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--sun);width:0;transition:width .5s ease;z-index:5}
+#ctl{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;align-items:center;z-index:5;font:600 15px var(--sans);color:#fff}
+#ctl button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,20,20,.55);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+#ctl button:hover{background:rgba(240,167,34,.9)}
+#ctl #count{background:rgba(20,20,20,.55);padding:12px 16px;border-radius:22px;min-width:76px;text-align:center}
+#ctl{transition:opacity .5s}
+body.idle #ctl{opacity:0}
+body.idle{cursor:none}
+#hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(20,20,20,.62);color:#fff;font:500 15px var(--sans);padding:10px 18px;border-radius:22px;z-index:5;transition:opacity .6s}
+#hint.hide{opacity:0;pointer-events:none}
+#rotate{display:none}
+@media (orientation:portrait) and (max-width:720px){#rotate{display:block;position:fixed;top:18%;left:0;right:0;text-align:center;color:#fff;font:600 18px var(--sans);opacity:.85;z-index:5}#hint{bottom:80px;font-size:14px;max-width:80%;text-align:center}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1 Cover -->
+<section class="slide s-cover">
+  <div class="bgimg"></div><div class="scrim"></div>
+  <img class="logo" src="/schools/yangming-jhs/photos/logo.png" alt="Yangming Junior High School logo" data-a="zoom">
+  <div class="ttl">
+    <div class="k" data-a="up" style="--d:1">Changhua City, Taiwan</div>
+    <h1 data-a="up" style="--d:2">Introduction to<br>Yangming Junior High School</h1>
+    <div class="zh" data-a="up" style="--d:3">彰化縣立陽明國民中學</div>
+  </div>
+</section>
+
+<!-- 2 Outline -->
+<section class="slide s-outline">
+  <h2 data-a="up">Outline</h2>
+  <div class="ol">
+    <div class="card" data-a="up" style="--d:1"><div class="n">01</div><div class="t">About Our School</div></div>
+    <div class="card" data-a="up" style="--d:2"><div class="n">02</div><div class="t">People You Should Know</div></div>
+    <div class="card" data-a="up" style="--d:3"><div class="n">03</div><div class="t">Our Four Pillars</div></div>
+    <div class="card" data-a="up" style="--d:4"><div class="n">04</div><div class="t">Campus Map</div></div>
+    <div class="card" data-a="up" style="--d:5"><div class="n">05</div><div class="t">English Activities</div></div>
+    <div class="card" data-a="up" style="--d:6"><div class="n">06</div><div class="t">Looking Ahead</div></div>
+  </div>
+</section>
+
+<!-- 3 About -->
+<section class="slide s-about">
+  <div>
+    <div class="kicker" data-a="left">01 · About Our School</div>
+    <h2 data-a="left" style="--d:1">Over eighty years at the heart of Changhua City</h2>
+    <p class="lead" data-a="left" style="--d:2;margin-top:28px">A public three-year junior high school with a long tradition in academics, science, music, and sports.</p>
+  </div>
+  <div class="facts">
+    <div class="card fact" data-a="right" style="--d:2"><b>1940</b><span>Founded as a girls' home economics school</span></div>
+    <div class="card fact" data-a="right" style="--d:3"><b>1968</b><span>Renamed Yangming Junior High School</span></div>
+    <div class="card fact" data-a="right" style="--d:4"><b>76</b><span>Changshun Street, in the center of Changhua City</span></div>
+  </div>
+</section>
+
+<!-- 4 Principal -->
+<section class="slide s-person">
+  <div class="ph" data-a="zoom"><img src="img/principal.jpg" alt="Principal Chang Yao-Chung"></div>
+  <div>
+    <div class="role" data-a="right" style="--d:1">02 · Principal</div>
+    <div class="name" data-a="right" style="--d:2">Dr. Chang Yao-Chung</div>
+    <div class="zh" data-a="right" style="--d:3">校長 張耀忠　Philip</div>
+    <p class="bio" data-a="right" style="--d:4">Ed.D., National Changhua University of Education. Principal of Yangming since 2024 and former Chairman of the Changhua County Education Association.</p>
+  </div>
+</section>
+
+<!-- 5 Director -->
+<section class="slide s-person">
+  <div class="ph" data-a="zoom"><img src="img/director.jpg" alt="Director of Academic Affairs Frank Fang"></div>
+  <div>
+    <div class="role" data-a="right" style="--d:1">02 · Director of Academic Affairs</div>
+    <div class="name" data-a="right" style="--d:2">Frank Fang</div>
+    <div class="zh" data-a="right" style="--d:3">教務主任 方仁瑞　Frank</div>
+  </div>
+</section>
+
+<!-- 6 LETs -->
+<section class="slide">
+  <div class="kicker" data-a="up">02 · People You Should Know</div>
+  <h2 data-a="up" style="--d:1">Local English Teachers</h2>
+  <div class="lets">
+    <div data-a="up" style="--d:2"><div class="ph"><img src="img/let-irene.jpg" alt="Irene Huang"></div><div class="n">Irene Huang</div><div class="s">English</div></div>
+    <div data-a="up" style="--d:3"><div class="ph"><img src="img/let-vita.jpg" alt="Vita Chang"></div><div class="n">Vita Chang</div><div class="s">Music</div></div>
+    <div data-a="up" style="--d:4"><div class="ph"><img src="img/let-emily.jpg" alt="Emily Tsai"></div><div class="n">Emily Tsai</div><div class="s">Chinese</div></div>
+  </div>
+</section>
+
+<!-- 7 Four pillars -->
+<section class="slide">
+  <div class="kicker" data-a="up">03 · Principal Chang's Vision</div>
+  <h2 data-a="up" style="--d:1">Our Four Pillars</h2>
+  <div class="pill">
+    <div class="card" data-a="up" style="--d:2"><span class="num">1</span><div class="t">International Education</div><div class="zh">推動國際教育<br>營造國際視野</div><div class="d">Opening windows to the world through online exchanges, visiting teachers, and study tours.</div></div>
+    <div class="card" data-a="up" style="--d:3"><span class="num">2</span><div class="t">Arts &amp; Humanities</div><div class="zh">營造樂音校園<br>蘊育人文素養</div><div class="d">Our Chinese orchestra and harmonica ensemble make music part of daily school life.</div></div>
+    <div class="card" data-a="up" style="--d:4"><span class="num">3</span><div class="t">Scientific Thinking</div><div class="zh">倡導科學思維<br>展現優質學風</div><div class="d">23 consecutive years as Changhua County Science Fair team champion.</div></div>
+    <div class="card" data-a="up" style="--d:5"><span class="num">4</span><div class="t">Sports &amp; Athletics</div><div class="zh">推展運動風氣<br>強化健全身心</div><div class="d">Wushu, taekwondo, and team sports build resilience and discipline.</div></div>
+  </div>
+  <p class="motto" data-a="up" style="--d:6">&ldquo;At home in both letters and arms; equally at ease in stillness and motion.&rdquo;<span>允文允武・動靜皆宜</span></p>
+</section>
+
+<!-- 8 Pillar 1 -->
+<section class="slide">
+  <div class="kicker" data-a="up">Pillar 1<span class="zh">推動國際教育　營造國際視野</span></div>
+  <h2 data-a="up" style="--d:1">International Education</h2>
+  <div class="two">
+    <ul class="pts">
+      <li data-a="left" style="--d:2">Online exchange classes with teachers in the U.S. every semester (Diplomatic Pioneers)</li>
+      <li data-a="left" style="--d:3">Guest speakers and student teachers from Canada and the U.S. in our classrooms</li>
+      <li data-a="left" style="--d:4">Study tours and a sister-school partnership in New Zealand</li>
+      <li data-a="left" style="--d:5">English book donations and GEPT awards that keep students reading in English</li>
+    </ul>
+    <div data-a="right" style="--d:3"><div class="ph"><img src="img/nmu.jpg" alt="NMU student teachers with Yangming students"></div><div class="cap">Student teachers from Northern Michigan University with our 8th graders, May 2026</div></div>
+  </div>
+</section>
+
+<!-- 9 Highlights -->
+<section class="slide">
+  <div class="kicker" data-a="up">Pillar 1 · International Education</div>
+  <h2 data-a="up" style="--d:1">Exchange Highlights</h2>
+  <div class="grid6">
+    <div data-a="zoom" style="--d:2"><div class="ph"><img src="img/online.jpg" alt=""></div><div class="cap">Online exchange class with a teacher in the U.S.</div></div>
+    <div data-a="zoom" style="--d:3"><div class="ph"><img src="img/talk.jpg" alt=""></div><div class="cap">Guest speakers from Canada and the U.S., November 2025</div></div>
+    <div data-a="zoom" style="--d:4"><div class="ph"><img src="img/nmu2.jpg" alt=""></div><div class="cap">NMU student teachers in our classrooms, May 2026</div></div>
+    <div data-a="zoom" style="--d:5"><div class="ph"><img src="img/nz.jpg" alt=""></div><div class="cap">Winter study tour to New Zealand</div></div>
+    <div data-a="zoom" style="--d:6"><div class="ph"><img src="img/nzforest.jpg" alt=""></div><div class="cap">Outdoor learning in New Zealand</div></div>
+    <div data-a="zoom" style="--d:7"><div class="ph"><img src="img/mou.jpg" alt="" style="object-position:center 30%"></div><div class="cap">Principal Chang signs a sister-school agreement</div></div>
+  </div>
+</section>
+
+<!-- 10 Pillar 2 -->
+<section class="slide">
+  <div class="kicker" data-a="up">Pillar 2<span class="zh">營造樂音校園　蘊育人文素養</span></div>
+  <h2 data-a="up" style="--d:1">Arts &amp; Humanities</h2>
+  <div class="two">
+    <ul class="pts">
+      <li data-a="left" style="--d:2">Chinese orchestra: erhu, pipa, guzheng, dizi, and percussion</li>
+      <li data-a="left" style="--d:3">Harmonica ensemble: one of our longest-running programs and a regular finalist at national music competitions</li>
+      <li data-a="left" style="--d:4">Mixed-grade rehearsals, with 9th graders mentoring 7th graders</li>
+      <li data-a="left" style="--d:5">Students perform for visiting international guests</li>
+    </ul>
+    <div style="display:grid;gap:24px">
+      <div class="ph-todo" data-a="right" style="--d:3">Photo to come:<br>Chinese orchestra</div>
+      <div class="ph-todo" data-a="right" style="--d:4">Photo to come:<br>harmonica ensemble</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Pillar 3 -->
+<section class="slide">
+  <div class="kicker" data-a="up">Pillar 3<span class="zh">倡導科學思維　展現優質學風</span></div>
+  <h2 data-a="up" style="--d:1">Scientific Thinking</h2>
+  <div class="stats">
+    <div class="card" data-a="up" style="--d:2"><b data-count="23">23</b><span>consecutive years as Changhua County Science Fair team champion</span></div>
+    <div class="card" data-a="up" style="--d:3"><b data-count="22">22</b><span>consecutive years of awards at the National Science Fair</span></div>
+    <div class="card" data-a="up" style="--d:4"><b data-count="4">4</b><span>national team first-place titles</span></div>
+    <div class="card" data-a="up" style="--d:5"><b data-count="5">5</b><span>projects at the 2026 National Science Fair</span></div>
+  </div>
+  <div class="sci">
+    <div data-a="up" style="--d:6"><div class="ph"><img src="img/sci66.jpg" alt=""></div><div class="cap">Our team at the 66th National Science Fair, Taoyuan, 2026</div></div>
+    <div data-a="up" style="--d:7"><div class="ph"><img src="img/scimath.jpg" alt=""></div><div class="cap">Award ceremony, mathematics division</div></div>
+  </div>
+</section>
+
+<!-- 12 Pillar 4 -->
+<section class="slide">
+  <div class="kicker" data-a="up">Pillar 4<span class="zh">推展運動風氣　強化健全身心</span></div>
+  <h2 data-a="up" style="--d:1">Sports &amp; Athletics</h2>
+  <ul class="pts" style="margin-top:24px;gap:14px">
+    <li data-a="left" style="--d:2">Gold medal in tai chi at the 2026 World Junior Wushu Championships</li>
+    <li data-a="left" style="--d:3">Taekwondo team: 3 gold, 2 silver, and 8 bronze medals at the 2026 Taichung City Cup</li>
+    <li data-a="left" style="--d:4">Inter-class 3x3 basketball keeps every student active</li>
+  </ul>
+  <div class="row3">
+    <div data-a="up" style="--d:5"><div class="ph"><img src="img/wushu.jpg" alt=""></div><div class="cap">World Junior Wushu Championships, 2026</div></div>
+    <div data-a="up" style="--d:6"><div class="ph"><img src="img/tkd.jpg" alt=""></div><div class="cap">Taekwondo team, Taichung City Cup, 2026</div></div>
+    <div data-a="up" style="--d:7"><div class="ph"><img src="img/bball.jpg" alt=""></div><div class="cap">8th-grade 3x3 basketball, April 2026</div></div>
+  </div>
+</section>
+
+<!-- 13 Map -->
+<section class="slide s-map">
+  <div class="kicker" data-a="up">04 · Campus Map</div>
+  <div class="ph" data-a="zoom" style="--d:1"><img src="img/map.jpg" alt="Campus map of Yangming Junior High School"></div>
+</section>
+
+<!-- 14 English activities -->
+<section class="slide">
+  <div class="kicker" data-a="up">05 · English Activities</div>
+  <h2 data-a="up" style="--d:1">English Activities at Yangming</h2>
+  <div class="acts">
+    <div class="card" data-a="left" style="--d:2"><span class="num">1</span><div>Regular English classes</div></div>
+    <div class="card" data-a="left" style="--d:3"><span class="num">2</span><div>Idioms at the morning assembly</div></div>
+    <div class="card" data-a="left" style="--d:4"><span class="num">3</span><div>Online classes with international teachers</div></div>
+    <div class="card" data-a="left" style="--d:5"><span class="num">4</span><div>English book donations and GEPT awards</div></div>
+  </div>
+</section>
+
+<!-- 15 Activity photos -->
+<section class="slide">
+  <div class="kicker" data-a="up">05 · English Activities</div>
+  <h2 data-a="up" style="--d:1">Learning English Together</h2>
+  <div class="grid6">
+    <div data-a="zoom" style="--d:2"><div class="ph"><img src="img/books.jpg" alt=""></div><div class="cap">English books donated to our students</div></div>
+    <div data-a="zoom" style="--d:3"><div class="ph"><img src="img/gept.jpg" alt=""></div><div class="cap">GEPT award ceremony</div></div>
+    <div data-a="zoom" style="--d:4"><div class="ph"><img src="img/act-sdg.jpg" alt=""></div><div class="cap">Online lesson on the SDGs</div></div>
+    <div data-a="zoom" style="--d:5"><div class="ph"><img src="img/act-video.jpg" alt=""></div><div class="cap">Video class with students in the U.S.</div></div>
+    <div data-a="zoom" style="--d:6"><div class="ph"><img src="img/act-dom-class.jpg" alt=""></div><div class="cap">Dom Jones with our students</div></div>
+    <div data-a="zoom" style="--d:7"><div class="ph"><img src="img/act-dom-field.jpg" alt="" style="object-position:center 30%"></div><div class="cap">Classroom visit from Dom Jones</div></div>
+  </div>
+</section>
+
+<!-- 16 Looking ahead -->
+<section class="slide">
+  <div class="kicker" data-a="up">06 · Partnership</div>
+  <h2 data-a="up" style="--d:1">Looking Ahead</h2>
+  <div class="ahead">
+    <div class="card" data-a="up" style="--d:2"><span class="num">1</span><div><div class="t">Online exchange classes</div><div class="d">Regular video classes between our students and yours</div></div></div>
+    <div class="card" data-a="up" style="--d:3"><span class="num">2</span><div><div class="t">Student teaching</div><div class="d">Practicum placements for future English teachers</div></div></div>
+    <div class="card" data-a="up" style="--d:4"><span class="num">3</span><div><div class="t">Visits</div><div class="d">Student and teacher visits in both directions</div></div></div>
+    <div class="card" data-a="up" style="--d:5"><span class="num">4</span><div><div class="t">Joint projects</div><div class="d">Shared projects on culture, science, and the SDGs</div></div></div>
+  </div>
+</section>
+
+<!-- 17 Thanks -->
+<section class="slide s-thanks">
+  <div class="bgimg"></div>
+  <div class="in">
+    <h2 data-a="zoom">Thank you!</h2>
+    <p data-a="up" style="--d:2">We look forward to working with you.</p>
+  </div>
+  <div class="cb-credit" style="background:#241f1b;color:rgba(255,255,255,.62);text-align:center;padding:20px 22px 22px;font-family:'Inter','PingFang TC','Apple LiGothic Medium','Microsoft JhengHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:.02em;">Site by <a href="https://www.mycultureconnect.org/" target="_blank" rel="noopener" style="color:#e6c179;text-decoration:none;border-bottom:1px dashed rgba(230,193,121,.45);">My Culture Connect</a> <a href="https://www.twrses.org/" target="_blank" rel="noopener" style="color:#e6c179;text-decoration:none;border-bottom:1px dashed rgba(230,193,121,.45);">人師教育協會</a><br>Guided by <a href="https://www.cieetrc.chc.edu.tw/" target="_blank" rel="noopener" style="color:#e6c179;text-decoration:none;border-bottom:1px dashed rgba(230,193,121,.45);">CIEETRC 彰化縣國際教育暨英語教育資源中心</a><br><a href="https://changhua-bilingual.org/" target="_blank" rel="noopener" style="color:#e6c179;text-decoration:none;border-bottom:1px dashed rgba(230,193,121,.45);">Changhua Bilingual Hub 彰化雙語資源網</a></div>
+</section>
+
+</div></div>
+
+<div id="ctl">
+  <button id="prev" aria-label="Previous slide">&#8592;</button>
+  <span id="count">1 / 17</span>
+  <button id="next" aria-label="Next slide">&#8594;</button>
+  <button id="fs" aria-label="Full screen">&#9974;</button>
+</div>
+<div id="rotate">Turn your phone sideways for a larger view</div>
+<div id="hint">Use &#8592; &#8594;, click, or swipe to move between slides</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var n=slides.length, cur=-1;
+  var count=document.getElementById('count'), bar=document.getElementById('bar'), hint=document.getElementById('hint');
+  function fit(){
+    var s=Math.min(window.innerWidth/1600, window.innerHeight/900);
+    stage.style.transform='scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+  function countUp(sl){
+    sl.querySelectorAll('[data-count]').forEach(function(el){
+      var end=+el.getAttribute('data-count'), t0=null, dur=1400;
+      el.textContent='0';
+      function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/dur,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step); }
+      setTimeout(function(){requestAnimationFrame(step)},450);
+    });
+  }
+  function go(i){
+    i=Math.max(0,Math.min(n-1,i)); if(i===cur)return;
+    slides.forEach(function(s,k){ s.classList.remove('on'); s.classList.toggle('prev',k<i); });
+    slides[i].classList.add('on'); cur=i;
+    count.textContent=(i+1)+' / '+n; bar.style.width=((i+1)/n*100)+'%';
+    if(history.replaceState) history.replaceState(null,'','#'+(i+1));
+    countUp(slides[i]);
+    if(i>0) hint.classList.add('hide');
+  }
+  function next(){go(cur+1)} function prev(){go(cur-1)}
+  document.getElementById('next').onclick=function(e){e.stopPropagation();next()};
+  document.getElementById('prev').onclick=function(e){e.stopPropagation();prev()};
+  document.getElementById('fs').onclick=function(e){
+    e.stopPropagation();
+    var d=document.documentElement;
+    if(!document.fullscreenElement){ (d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d); }
+    else { document.exitFullscreen && document.exitFullscreen(); }
+  };
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev()}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(n-1);
+    else if(e.key==='f'||e.key==='F')document.getElementById('fs').click();
+  });
+  document.getElementById('viewport').addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    (e.clientX < window.innerWidth*0.3) ? prev() : next();
+  });
+  var sx=null;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null)return; var dx=e.changedTouches[0].clientX-sx; sx=null;
+    if(Math.abs(dx)>40){ dx<0?next():prev(); }
+  });
+  var h=parseInt((location.hash||'').slice(1),10);
+  stage.classList.add('noanim');
+  go(h>=1&&h<=n ? h-1 : 0);
+  stage.offsetWidth; setTimeout(function(){stage.classList.remove('noanim')},60);
+  setTimeout(function(){hint.classList.add('hide')},5000);
+  var idleT; function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(function(){document.body.classList.add('idle')},2500)}
+  ['mousemove','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,wake,{passive:true})}); wake();
+})();
+</script>
+<script defer src="/analytics.js"></script>
+</body>
+</html>
