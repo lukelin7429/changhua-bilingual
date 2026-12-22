@@ -72,6 +72,8 @@
   @media (min-width:720px){ .news-grid{ grid-template-columns:repeat(2,1fr);gap:28px; } }
   .news-card{background:#fff;border-radius:18px;border:1px solid var(--line);padding:28px 26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;}
   .news-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+  /* clip the decorative corner circle inside the card (it was pushing the page 30px sideways on phones) */
+  .news-card{overflow:hidden;}
   .news-card__cat{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:12px;}
   .cat--bilingual{background:var(--navy-soft);color:var(--navy-deep);}
   .cat--food{background:var(--green-soft);color:var(--green-deep);}
@@ -177,12 +179,12 @@
     <div class="sec__title-zh">最新消息 · 點卡片看完整報導</div>
     <div class="sec__rule"></div>
 
-    <a class="feat" href="kariya-exchange/">
-      <div class="feat__img"><img src="kariya-exchange/photo-4.jpg" alt="Class 808 students smile as they talk with their Japanese friends online"></div>
+    <a class="feat" href="national-language-contest/">
+      <div class="feat__img"><img src="national-language-contest/card.jpg" alt="Congratulations poster: a Class 909 student wins an Excellence Award in Taiwanese character writing at the National Language Contest"></div>
       <div class="feat__b">
-        <div class="feat__date">2026.12.03 &middot; Latest</div>
-        <div class="feat__t">Hello from Taiwan to Japan: An Online Exchange with Kariya<small>台日國中線上交流｜北斗國中 × 日本刈谷</small></div>
-        <p class="feat__p">Classes 803 and 808 met students from Kariya Junior High in Japan by video, sharing Teacher's Day, Beidou ba-wan and Hung Rui Chen sandwiches — all in English.</p>
+        <div class="feat__date">2026.12.16 &middot; Latest</div>
+        <div class="feat__t">National Language Contest: An Excellence Award for Class 909<small>全國語文競賽｜臺灣台語字音字形優等</small></div>
+        <p class="feat__p">A ninth grader from Class 909 represented Changhua County at the National Language Contest and won an Excellence Award in Taiwanese character writing.</p>
         <div class="feat__cta">Read the full story &rarr;</div>
       </div>
     </a>
@@ -190,7 +192,10 @@
     <!-- 新增新聞：複製一個新聞資料夾（例：groundbreaking/），換掉 index.html 內容與 card.jpg（16:9），
          再把下面最新的 <a class="ncard"> 複製一份放到最前面；原本的「Latest」大卡改成小卡。 -->
     <div class="ngrid">
+      <a class="ncard" href="kariya-exchange/"><div class="ncard__img"><img src="kariya-exchange/card.jpg" alt="Class 808 students smile as they talk with their Japanese friends online" loading="lazy"></div><div class="ncard__b"><div class="ncard__meta"><span class="cat cat--bilingual">🌏 International · 國際交流</span><span class="ncard__date">2026.12.03</span></div><div class="ncard__t">Hello from Taiwan to Japan: An Online Exchange with Kariya</div><div class="ncard__zh"><span class="nw">台日國中線上交流</span> · <span class="nw">北斗國中 × 日本刈谷</span></div><div class="ncard__cta">Read more · 閱讀全文 →</div></div></a>
       <a class="ncard" href="food-day/"><div class="ncard__img"><img src="food-day/card.jpg" alt="Food Day title card: Food-Agriculture Education and Food Day at Beidou Junior High" loading="lazy"></div><div class="ncard__b"><div class="ncard__meta"><span class="cat cat--food">🌾 Food &amp; Farming · 食農教育</span><span class="ncard__date">2026.11.26</span></div><div class="ncard__t">Food Day: From Farm to Table</div><div class="ncard__zh"><span class="nw">食農教育暨食物日</span> · <span class="nw">從產地到餐桌</span></div><div class="ncard__cta">Read more · 閱讀全文 →</div></div></a>
+      <a class="ncard" href="futsal-third-place/"><div class="ncard__img"><img src="futsal-third-place/card.jpg" alt="The Beidou soccer team holds its third-place trophy in front of the tournament banner" loading="lazy"></div><div class="ncard__b"><div class="ncard__meta"><span class="cat cat--sports">⚽ Sports · 體育競賽</span><span class="ncard__date">2026.11.15</span></div><div class="ncard__t">Third Place at the County Five-a-Side Soccer Tournament</div><div class="ncard__zh"><span class="nw">縣長盃五人制足球錦標賽</span> · <span class="nw">國中組第三名</span></div><div class="ncard__cta">Read more · 閱讀全文 →</div></div></a>
+      <a class="ncard" href="unicycle-championship/"><div class="ncard__img"><img src="unicycle-championship/card.jpg" alt="Riders stand on the stage under the County Magistrate&#x27;s Cup unicycle championship banner" loading="lazy"></div><div class="ncard__b"><div class="ncard__meta"><span class="cat cat--sports">🚲 Sports · 體育競賽</span><span class="ncard__date">2026.11.14</span></div><div class="ncard__t">Five Awards on One Wheel at the County Unicycle Championship</div><div class="ncard__zh"><span class="nw">縣長盃獨輪車錦標賽</span> · <span class="nw">北中選手抱回五個獎項</span></div><div class="ncard__cta">Read more · 閱讀全文 →</div></div></a>
       <a class="ncard" href="groundbreaking/"><div class="ncard__img"><img src="groundbreaking/card.jpg" alt="Golden shovels and guests at the groundbreaking ceremony, thumbs up for Beidou Junior High" loading="lazy"></div><div class="ncard__b"><div class="ncard__meta"><span class="cat cat--campus">🏗️ Campus · 校園建設</span><span class="ncard__date">2026.11.03</span></div><div class="ncard__t">Breaking Ground on a Safer, More Modern Campus</div><div class="ncard__zh"><span class="nw">老舊校舍拆除重建工程</span> · <span class="nw">動土典禮</span></div><div class="ncard__cta">Read more · 閱讀全文 →</div></div></a>
       <a class="ncard" href="space-scouts-day-2/"><div class="ncard__img"><img src="space-scouts-day-2/card.jpg" alt="Beidou Space Scouts title card: planets, moons and space objects" loading="lazy"></div><div class="ncard__b"><div class="ncard__meta"><span class="cat cat--science">🔭 Space Scouts · 太空小尖兵</span><span class="ncard__date">2026.10.29</span></div><div class="ncard__t">Space Scouts, Day 2: Planets, Moons &amp; Space Objects</div><div class="ncard__zh"><span class="nw">太空小尖兵第二堂</span> · <span class="nw">行星、衛星與其他天體</span></div><div class="ncard__cta">Read more · 閱讀全文 →</div></div></a>
       <a class="ncard" href="space-scouts-day-1/"><div class="ncard__img"><img src="space-scouts-day-1/card.jpg" alt="A Space Scout in the computer lab during the live online class" loading="lazy"></div><div class="ncard__b"><div class="ncard__meta"><span class="cat cat--science">🔭 Space Scouts · 太空小尖兵</span><span class="ncard__date">2026.10.22</span></div><div class="ncard__t">Space Scouts Launch with a Live Class from Los Angeles</div><div class="ncard__zh"><span class="nw">太空小尖兵開課</span> · <span class="nw">美國外師線上第一堂課</span></div><div class="ncard__cta">Read more · 閱讀全文 →</div></div></a>
