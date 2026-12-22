@@ -126,6 +126,13 @@
     .course__cta{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;gap:6px;white-space:nowrap;}
     .course__cta .arrow{font-size:22px;}
   }
+  /* Mobile: stack hero on top as a short band so it doesn't stretch into a tall strip */
+  @media(max-width:719px){
+    .course{flex-direction:column;min-height:0;}
+    .course__hero{width:auto;height:120px;font-size:64px;}
+    .course__body{grid-template-columns:1fr;padding:18px 20px 22px;}
+    .course__cta{grid-column:1;grid-row:auto;margin-top:10px;font-size:19px;gap:6px;}
+  }
 
   /* === Campus hub cards === */
   .hub-cards{display:grid;grid-template-columns:1fr;gap:22px;}
