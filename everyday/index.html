@@ -90,7 +90,12 @@
 
     /* A short word about what comes next, so the single level does not read
        as the whole app. */
-    .ev-soon {
+    /* learn.css defines --b/--i/--a for the three-level apps. The fourth stripe
+     lives here rather than there, because only this app has a fourth level and
+     touching the shared sheet would churn the cache buster on three pages that
+     do not use it. */
+  .lx-lv--f { border-left-color: #6b4a86; }
+  .ev-soon {
       margin: 22px 0 0; padding: 15px 17px; border-radius: 12px;
       background: var(--line-soft); font-size: 17px; line-height: 1.65;
       color: var(--ink-soft);
@@ -170,17 +175,26 @@
         <span class="lx-lvstat">loading…</span>
       </span>
     </button>
+    <button type="button" class="lx-lv lx-lv--f" id="lxCard-fitting-in">
+      <span class="lx-lv-emoji">🫂</span>
+      <span class="lx-lv-body">
+        <span class="lx-lv-name">Fitting in <b>融入</b></span>
+        <span class="lx-lv-desc">The stairwell chat, the invitation you turn down, saying what you think, the interview, red envelopes, and speaking up when something is wrong.</span>
+        <span class="lx-bar"><i></i></span>
+        <span class="lx-lvstat">loading…</span>
+      </span>
+    </button>
   </div>
 
   <div class="ev-soon">
     <b>Four levels, one at a time</b>
-    Three are ready now. The last one is being written. If it should come
-    sooner, say so to whoever gave you this address.
+    All four are ready — 720 phrases in all. Work through them in order if you
+    have just arrived; go straight to the one you need if you have not.
     <ol>
       <li class="on">Essentials — hello, thank you, numbers, “I don’t understand”</li>
       <li class="on">Out and about — shopping, ordering food, buses, directions</li>
       <li class="on">Settling in — the doctor, renting, the bank, your phone, school for the children</li>
-      <li>Fitting in — neighbors, phone calls, looking for work</li>
+      <li class="on">Fitting in — neighbors, invitations, opinions, feelings, work, customs, speaking up</li>
     </ol>
   </div>
 
@@ -253,7 +267,8 @@ window.__LEARN_CONFIG__ = {
   banks: [
     { key: 'essentials', url: '/everyday/data/essentials.json' },
     { key: 'out-and-about', url: '/everyday/data/out-and-about.json' },
-    { key: 'settling-in', url: '/everyday/data/settling-in.json' }
+    { key: 'settling-in', url: '/everyday/data/settling-in.json' },
+    { key: 'fitting-in', url: '/everyday/data/fitting-in.json' }
   ]
 };
 </script>
