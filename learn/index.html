@@ -213,6 +213,9 @@ window.__LEARN_CONFIG__ = {
   storeKey: 'chb-learn-v1',
   audioBase: '/learn/audio/',
   manifestUrl: '/learn/audio-manifest.json',
+  // Pronunciation scoring (assets/js/say-it.js). The Worker holds the Azure
+  // key and the hard cap; drop this line and record-and-compare still works.
+  scoreUrl: '/api/pron',
   banks: [
     { key: 'beginner',     url: '/fets/mandarin-challenge/data/beginner.json' },
     { key: 'intermediate', url: '/fets/mandarin-challenge/data/intermediate.json' },
@@ -220,7 +223,8 @@ window.__LEARN_CONFIG__ = {
   ]
 };
 </script>
-<script src="/assets/js/learn-engine.js?v=6983ab47"></script>
+<script src="/assets/js/say-it.js?v=8fa9f148"></script>
+<script src="/assets/js/learn-engine.js?v=2e935347"></script>
 <script>
 // Install hint: Android gets a real button, iOS gets instructions (Safari has
 // no beforeinstallprompt).

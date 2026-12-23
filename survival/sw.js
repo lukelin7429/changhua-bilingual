@@ -6,7 +6,7 @@
  * changed phrase gets a new name and the old file simply falls out of use.
  * The 536 clips are deliberately NOT precached; they arrive as they are played.
  */
-var VERSION = 'v2';
+var VERSION = 'v3';
 var PREFIX = 'survival-shell-';
 var SHELL = 'survival-shell-' + VERSION;
 var AUDIO = 'mandarin-audio';           // unversioned: content-hashed filenames
@@ -17,6 +17,7 @@ var PRECACHE = [
   '/learn/audio-manifest.json',
   '/assets/css/learn.css',
   '/assets/js/learn-engine.js',
+  '/assets/js/say-it.js',
   '/fets/mandarin-challenge/data/survival.json',
   '/assets/logo/icon-192.png',
   '/assets/logo/icon-512.png',
@@ -75,6 +76,7 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/learn/') === 0 ||
       url.pathname.indexOf('/assets/css/learn.css') === 0 ||
       url.pathname.indexOf('/assets/js/learn-engine.js') === 0 ||
+      url.pathname.indexOf('/assets/js/say-it.js') === 0 ||
       url.pathname.indexOf('/fets/mandarin-challenge/data/') === 0) {
     // Network first. Stale-while-revalidate would hand back the previous build
     // and only refresh afterwards, so every deploy landed one visit late — and

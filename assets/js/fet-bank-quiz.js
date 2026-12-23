@@ -117,6 +117,16 @@
       .catch(function () { /* fallback voice still works */ });
   }
 
+  // The recorder plays the model through this page's own player, so it inherits
+  // the speed setting and the device-voice fallback. cfg.scoreUrl is optional:
+  // without it the panel is still a working record-and-compare tool.
+  if (window.SayIt) {
+    window.SayIt.configure({
+      playModel: function (zh) { speak(zh, null); },
+      scoreUrl: cfg.scoreUrl || null
+    });
+  }
+
   function stopAll() {
     if (current) { current.pause(); current = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -176,6 +186,14 @@
     root.querySelectorAll('[data-speak]').forEach(function (b) {
       b.addEventListener('click', function () { speak(b.getAttribute('data-speak'), b); });
     });
+    // The record-and-compare panel (assets/js/say-it.js) rides along with the
+    // playback buttons, so the study list and the quiz both get it.
+    if (window.SayIt) window.SayIt.wire(root);
+  }
+
+  /** '' when the browser cannot record, so callers need no branch of their own. */
+  function recBtn(q) {
+    return (window.SayIt && q.zh) ? window.SayIt.button(q.zh, q.py) : '';
   }
 
   // ---------------------------------------------------------------- helpers
@@ -292,6 +310,7 @@
       '<ul class="st__opts">' + opts + '</ul>' +
       '<button type="button" class="st__reveal">Show answer · 看答案</button>' +
       '<p class="st__why">' + esc(q.why) + '</p>' +
+      recBtn(q) +
     '</div>';
   }
 
@@ -534,7 +553,8 @@
           '<span class="mc-zh__py">' + esc(q.py) + '</span>' +
         '</div>' +
         '<div class="mc-opts">' + optHtml + '</div>' +
-        '<div class="mc-why"><strong>' + esc(q.zh) + '</strong> <em>' + esc(q.py) + '</em><br>' + esc(q.why) + '</div>' +
+        '<div class="mc-why"><strong>' + esc(q.zh) + '</strong> <em>' + esc(q.py) + '</em><br>' +
+          esc(q.why) + recBtn(q) + '</div>' +
       '</div>';
     }).join('');
 

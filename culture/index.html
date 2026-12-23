@@ -291,6 +291,9 @@ window.__LEARN_CONFIG__ = {
                                       // to build from nothing
   audioBase: '/learn/audio/',         // one shared pool — 教務處 is the same clip
   manifestUrl: '/learn/audio-manifest.json',
+  // Pronunciation scoring (assets/js/say-it.js). The Worker holds the Azure
+  // key and the hard cap; drop this line and record-and-compare still works.
+  scoreUrl: '/api/pron',
   banks: [
     { key: 'terms', url: '/culture/data/terms.json', kind: 'terms' },
     { key: 'm1', url: '/culture/data/m1.json', fields: { q: 'stem', opts: 'options', ok: 'answer' } },
@@ -299,7 +302,8 @@ window.__LEARN_CONFIG__ = {
   ]
 };
 </script>
-<script src="/assets/js/learn-engine.js?v=6983ab47"></script>
+<script src="/assets/js/say-it.js?v=8fa9f148"></script>
+<script src="/assets/js/learn-engine.js?v=2e935347"></script>
 <script src="/assets/js/culture-extras.js?v=da90a0e1"></script>
 <script>
 (function () {

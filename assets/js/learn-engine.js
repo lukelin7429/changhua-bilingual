@@ -238,6 +238,20 @@
       '" data-zh="' + esc(zh) + '" aria-label="Play audio 播放發音">🔊</button>';
   }
 
+  /**
+   * The "say it yourself" trigger (assets/js/say-it.js). Offered only once the
+   * answer is on screen: during a question the characters or the meaning are
+   * what is being tested, and a recorder next to them is a distraction. Returns
+   * '' when the browser cannot record, so it can be concatenated freely.
+   */
+  function recBtn(zh, py) {
+    return (window.SayIt && zh) ? window.SayIt.button(zh, py) : '';
+  }
+
+  function wireRec(root) {
+    if (window.SayIt) window.SayIt.wire(root);
+  }
+
   function render() {
     var q = run.queue[run.pos];
     if (!q) return finish();
@@ -287,6 +301,9 @@
     $('lxProgress').style.width = (run.pos / run.queue.length * 100) + '%';
     $('lxCount').textContent = (run.pos + 1) + ' / ' + run.queue.length;
     // Clear the previous question's graded/done state, or this one is unanswerable.
+    // Replacing the card's markup would otherwise leave an open recorder panel
+    // holding a live microphone stream in detached nodes.
+    if (window.SayIt) window.SayIt.close();
     $('lxCard').className = 'lx-card';
     $('lxCard').innerHTML =
       '<div class="lx-head">' + head + '</div>' +
@@ -295,8 +312,10 @@
       }).join('') + '</div>' +
       '<div class="lx-why">' +
         (q.zh ? '<strong>' + esc(q.zh) + '</strong> <em>' + esc(q.py) + '</em> ' + sayBtn(q.zh) : '') +
-        '<span>' + esc(q.why) + '</span></div>';
+        '<span>' + esc(q.why) + '</span>' +
+        recBtn(q.zh, q.py) + '</div>';
 
+    wireRec($('lxCard'));
     $('lxCard').querySelectorAll('.lx-say').forEach(function (b) {
       b.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -382,11 +401,13 @@
       ? '<h3>Worth reviewing · 需要複習</h3>' + uniq.map(function (id) {
           var q = byId[id];
           return '<div class="lx-rev">' +
-            (q.zh ? '<span class="zh">' + esc(q.zh) + '</span><em>' + esc(q.py) + '</em>' + sayBtn(q.zh)
+            (q.zh ? '<span class="zh">' + esc(q.zh) + '</span><em>' + esc(q.py) + '</em>' +
+                    sayBtn(q.zh) + recBtn(q.zh, q.py)
                   : '<span class="zh lx-rev--noun">' + esc(q.q) + '</span>') +
             '<span class="en">' + esc(q.opts[q.ok]) + '</span></div>';
         }).join('')
       : '<p class="lx-allright">No mistakes this round. 這回合全對！</p>';
+    wireRec($('lxDoneWrong'));
     $('lxDoneWrong').querySelectorAll('.lx-say').forEach(function (b) {
       b.addEventListener('click', function () { play(b.getAttribute('data-zh'), b); });
     });
@@ -492,6 +513,16 @@
   }
 
   state = load();
+
+  // The recorder plays the model clip through this engine's own player, so it
+  // inherits the chosen speed and the device-voice fallback. cfg.scoreUrl is
+  // optional: without it the panel is still a working record-and-compare tool.
+  if (window.SayIt) {
+    window.SayIt.configure({
+      playModel: play,
+      scoreUrl: cfg.scoreUrl || null
+    });
+  }
 
   loadAll().then(function () {
     paintHome();
