@@ -4,7 +4,10 @@
  * so a deploy is live immediately and no one ever runs a half-updated build.
  * Audio: cache-first and kept forever — the filenames are content hashes, so a
  * changed phrase gets a new name and the old file simply falls out of use.
- * The 536 clips are deliberately NOT precached; they arrive as they are played.
+ * The clips are deliberately NOT precached — that would be a 4 MB install on
+ * someone's mobile data before they have decided they want the app. They
+ * arrive as they are played, and the page's "Save all the audio" button fills
+ * the cache in one go for anyone who wants a copy to practice with offline.
  */
 var VERSION = 'v4';
 var PREFIX = 'everyday-shell-';

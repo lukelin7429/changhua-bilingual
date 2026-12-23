@@ -105,9 +105,20 @@
     .ev-soon li { margin: 3px 0; }
     .ev-soon li.on { color: var(--ink); font-weight: 600; }
     .ev-foot {
-      margin: 30px 0 18px; font-size: 16px; line-height: 1.7; color: var(--ink-faint);
+      margin: 30px 0 18px; font-size: 17px; line-height: 1.7; color: var(--ink-faint);
     }
     .ev-foot a { color: var(--primary); }
+    .ev-save { margin: 0 0 18px; }
+    .ev-save button {
+      font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;
+      background: var(--primary); color: #fff; border: 0; border-radius: 9px;
+      padding: 11px 16px; line-height: 1.3;
+    }
+    .ev-save button[disabled] { opacity: .55; cursor: default; }
+    .ev-save span {
+      display: block; margin-top: 9px; font-size: 17px; line-height: 1.7;
+      color: var(--ink-faint);
+    }
     /* The clips are machine-voiced, so a learner who hears a wrong character
        is a better check than any tool — provided they can reach someone. */
     .ev-report {
@@ -199,8 +210,13 @@
   </div>
 
   <p class="ev-foot">
-    Add this to your home screen and it works without a signal.
+    Add this to your home screen and it opens without a signal.
     Tap <b>🎙 Say it</b> after any answer to record yourself and compare.
+  </p>
+  <p class="ev-save">
+    <button type="button" id="evSave">⬇ Save all the audio</button>
+    <span id="evSaveNote">About 4&nbsp;MB, once. Do it on wi-fi and every
+    recording plays afterwards with no signal and no data at all.</span>
   </p>
   <p class="ev-foot ev-report">
     Heard a recording that sounds wrong, or a phrase that is not what a
@@ -280,6 +296,99 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/everyday/sw.js').catch(function () {});
   });
 }
+
+/* Save every clip for offline use.
+ *
+ * The service worker caches a clip only once it has been played, so until this
+ * button existed "works without a signal" was true of the page and false of
+ * the sound — which is the half that matters to someone practicing on a bus.
+ * Each worker already carries a prefetch-audio handler; nothing had ever sent
+ * the message. This fills the cache from the page instead, so the count on
+ * screen is the real number of files stored rather than a hopeful one.
+ */
+(function () {
+  var AUDIO = 'mandarin-audio';   // must match AUDIO in everyday/sw.js
+  var KEY = 'chb-everyday-audio-saved';
+  var btn = document.getElementById('evSave');
+  var note = document.getElementById('evSaveNote');
+  if (!btn) return;
+
+  // No Cache API (old browser, or a context that blocks storage) means no
+  // offline copy to offer. Say nothing rather than offer a button that lies.
+  if (!window.caches || !navigator.serviceWorker) {
+    btn.parentNode.hidden = true;
+    return;
+  }
+
+  function remembered() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function remember(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  if (remembered()) {
+    btn.textContent = '✓ Audio saved';
+    btn.disabled = true;
+    note.textContent = 'Saved on this device. Tap again from a fresh visit if you ever clear your browser data.';
+  }
+
+  btn.addEventListener('click', function () {
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    note.textContent = 'Working out which recordings are needed…';
+
+    var cfg = window.__LEARN_CONFIG__;
+    fetch(cfg.manifestUrl).then(function (r) { return r.json(); }).then(function (man) {
+      return Promise.all(cfg.banks.map(function (b) {
+        return fetch(b.url).then(function (r) { return r.json(); });
+      })).then(function (banks) {
+        var want = {};
+        banks.forEach(function (bank) {
+          (bank.questions || []).forEach(function (q) {
+            if (man[q.zh]) want[cfg.audioBase + man[q.zh] + '.mp3'] = 1;
+          });
+        });
+        return Object.keys(want);
+      });
+    }).then(function (urls) {
+      return caches.open(AUDIO).then(function (cache) {
+        var done = 0, failed = 0, i = 0;
+
+        function tick() {
+          note.textContent = done + ' of ' + urls.length + ' recordings saved'
+            + (failed ? ' · ' + failed + ' could not be fetched' : '');
+        }
+
+        // A phone on hotel wi-fi will not thank us for 720 parallel requests.
+        function worker() {
+          if (i >= urls.length) return Promise.resolve();
+          var u = urls[i++];
+          return cache.match(u).then(function (hit) {
+            return hit ? null : cache.add(u);
+          }).then(function () { done++; }, function () { failed++; })
+            .then(function () { tick(); return worker(); });
+        }
+
+        tick();
+        var lanes = [];
+        for (var n = 0; n < 6; n++) lanes.push(worker());
+        return Promise.all(lanes).then(function () { return { total: urls.length, failed: failed }; });
+      });
+    }).then(function (r) {
+      if (r.failed) {
+        btn.disabled = false;
+        btn.textContent = '⬇ Save the rest';
+        note.textContent = (r.total - r.failed) + ' of ' + r.total + ' saved. '
+          + r.failed + ' did not come through — tap again when you have a better connection.';
+        return;
+      }
+      remember(String(r.total));
+      btn.textContent = '✓ Audio saved';
+      note.textContent = 'All ' + r.total + ' recordings are on this device. They play with no signal and no data.';
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = '⬇ Save all the audio';
+      note.textContent = 'That did not work — check your connection and try again.';
+    });
+  });
+})();
 </script>
 </body>
 </html>
