@@ -73,7 +73,11 @@ self.addEventListener('fetch', function (e) {
   }
 
   // Shell and banks — serve cached immediately, refresh in the background.
-  if (url.pathname.indexOf('/learn/') === 0 ||
+  // '/survival/' first: this app's own shell. It was missing here while
+  // being precached on install, so the page was cached and then never
+  // served from that cache — offline opened to nothing.
+  if (url.pathname.indexOf('/survival/') === 0 ||
+      url.pathname.indexOf('/learn/') === 0 ||
       url.pathname.indexOf('/assets/css/learn.css') === 0 ||
       url.pathname.indexOf('/assets/js/learn-engine.js') === 0 ||
       url.pathname.indexOf('/assets/js/say-it.js') === 0 ||

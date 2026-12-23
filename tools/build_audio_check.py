@@ -13,8 +13,16 @@ Only the <script id="data"> block is rewritten; the page itself is hand-edited.
 """
 import json, pathlib, re, sys
 
-BANKS = ("survival", "beginner", "intermediate", "advanced")
+# (level key, bank file). The Everyday banks live in their own app but share
+# the audio pool, so they are proofed on the same page — a clip is a clip.
 DATA = pathlib.Path("fets/mandarin-challenge/data")
+BANKS = [
+    ("survival", DATA / "survival.json"),
+    ("beginner", DATA / "beginner.json"),
+    ("intermediate", DATA / "intermediate.json"),
+    ("advanced", DATA / "advanced.json"),
+    ("essentials", pathlib.Path("everyday/data/essentials.json")),
+]
 PAGE = pathlib.Path("fets/mandarin-challenge/audio-check/index.html")
 MANIFEST = pathlib.Path("learn/audio-manifest.json")
 ROUND_SIZE = 20
@@ -25,8 +33,10 @@ def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     out, missing = {}, []
 
-    for level in BANKS:
-        questions = json.loads((DATA / f"{level}.json").read_text(encoding="utf-8"))["questions"]
+    for level, path in BANKS:
+        if not path.exists():
+            continue
+        questions = json.loads(path.read_text(encoding="utf-8"))["questions"]
         for n in range(1, ROUNDS + 1):
             rows, seen = [], set()
             for q in questions[(n - 1) * ROUND_SIZE: n * ROUND_SIZE]:

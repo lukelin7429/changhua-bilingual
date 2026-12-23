@@ -268,7 +268,14 @@
       correctIdx = q.ok;
 
     } else if (kind === 'listen') {
-      head = '<p class="lx-instr">Listen, then choose the meaning · 聽完選出意思</p>' +
+      // Roughly half the items in a phrase-choice bank answer with Chinese
+      // rather than with a meaning, and telling the learner to "choose the
+      // meaning" when every option is a phrase is simply the wrong
+      // instruction. Read it off the options instead of trusting the type.
+      var zhOpts = q.opts.filter(function (o) { return /[一-鿿]/.test(o); }).length;
+      head = '<p class="lx-instr">' + (zhOpts >= 3
+          ? 'Listen, then choose what you heard · 聽完選出聽到的那一句'
+          : 'Listen, then choose the meaning · 聽完選出意思') + '</p>' +
         '<div class="lx-audio">' + sayBtn(q.zh, true) + '</div>';
       opts = q.opts.map(esc);
       correctIdx = q.ok;

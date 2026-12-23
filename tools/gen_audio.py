@@ -34,14 +34,17 @@ def phrase_hash(zh: str) -> str:
 TERMS = pathlib.Path("culture/data/terms.json")        # School Culture vocabulary
 EXPLORE = pathlib.Path("explore/data/phrases.json")    # Explore travel phrases
 SURVIVAL = pathlib.Path("fets/mandarin-challenge/data/survival.json")
+# The spouses' app at /everyday/ — same pool, so a phrase the teachers
+# already learn (你好, 謝謝, 多少錢) costs nothing to add here.
+EVERYDAY = sorted(pathlib.Path("everyday/data").glob("*.json"))
 
 
 def load_phrases(data_dir: pathlib.Path):
     """Every phrase needing audio, de-duplicated by content hash.
 
-    All three apps draw from one pool: a phrase shared between the Mandarin
-    banks, the School Culture terms (教務處, 導師 …) and the Explore travel
-    phrases is one file, used by all of them.
+    Every app draws from one pool: a phrase shared between the Mandarin banks,
+    the School Culture terms (教務處, 導師 …), the Explore travel phrases and
+    the Everyday banks is one file, used by all of them.
     """
     seen, order = {}, []
 
@@ -67,6 +70,10 @@ def load_phrases(data_dir: pathlib.Path):
 
     if SURVIVAL.exists():
         for q in json.loads(SURVIVAL.read_text(encoding="utf-8"))["questions"]:
+            add(q["zh"], q["py"], q["id"])
+
+    for bank_path in EVERYDAY:
+        for q in json.loads(bank_path.read_text(encoding="utf-8"))["questions"]:
             add(q["zh"], q["py"], q["id"])
 
     return [seen[h] for h in order]
