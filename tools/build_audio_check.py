@@ -23,6 +23,7 @@ BANKS = [
     ("advanced", DATA / "advanced.json"),
     ("essentials", pathlib.Path("everyday/data/essentials.json")),
     ("out-and-about", pathlib.Path("everyday/data/out-and-about.json")),
+    ("settling-in", pathlib.Path("everyday/data/settling-in.json")),
 ]
 PAGE = pathlib.Path("fets/mandarin-challenge/audio-check/index.html")
 MANIFEST = pathlib.Path("learn/audio-manifest.json")

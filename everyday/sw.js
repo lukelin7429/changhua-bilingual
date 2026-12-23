@@ -6,7 +6,7 @@
  * changed phrase gets a new name and the old file simply falls out of use.
  * The 536 clips are deliberately NOT precached; they arrive as they are played.
  */
-var VERSION = 'v2';
+var VERSION = 'v3';
 var PREFIX = 'everyday-shell-';
 var SHELL = 'everyday-shell-' + VERSION;
 var AUDIO = 'mandarin-audio';           // unversioned: content-hashed filenames
@@ -20,6 +20,7 @@ var PRECACHE = [
   '/assets/js/say-it.js',
   '/everyday/data/essentials.json',
   '/everyday/data/out-and-about.json',
+  '/everyday/data/settling-in.json',
   '/assets/logo/icon-192.png',
   '/assets/logo/icon-512.png',
 ];
