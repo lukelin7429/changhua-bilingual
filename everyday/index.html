@@ -10,11 +10,19 @@
 
   The reason is not technical, it is administrative:
 
-    The people using this are the SPOUSES of the foreign English teachers.
-    They are not foreign English teachers, and services for them are not a
-    Changhua County Government undertaking. Putting a card for a family
-    service on the county's FET resource site would, in effect, have the
-    county adopt a service item nobody approved.
+    This app was built for the SPOUSES of the foreign English teachers, and
+    it is open to anyone who wants everyday Chinese — the teachers themselves
+    included, since what they asked for was a way to practice speaking. But
+    the people it was built for are not foreign English teachers, and services
+    for them are not a Changhua County Government undertaking. Putting a card
+    for a family service on the county's FET resource site would, in effect,
+    have the county adopt a service item nobody approved.
+
+  Note that widening who may USE it does not settle who may LINK it. The page
+  now welcomes anyone, teachers included — that is a question of who is turned
+  away, and nobody is. Whether the county's own site should carry a card for
+  it is a separate question, and Luke's, not a developer's. Until he says
+  otherwise the answer is no, and the address travels by QR code.
 
   Sharing the site and the audio pool costs nothing and helps everyone; what
   must not happen is this app APPEARING to be a county service. Sharing the
@@ -70,6 +78,16 @@
     .lx-speed button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     .lx-top { position: sticky; top: 0; }
 
+    /* Who it is for. Said out loud, because a page that simply never mentions
+       its audience still leaves people guessing whether they are allowed in. */
+    .ev-who {
+      margin: 20px 0 0; padding: 0 0 0 16px;
+      border-left: 3px solid var(--accent);
+      font-size: 19px; line-height: 1.68; color: var(--ink-soft);
+    }
+    .ev-who span { display: block; margin-top: 7px; color: var(--ink); }
+    @media (min-width: 720px) { .ev-who { font-size: 21px; } }
+
     /* A short word about what comes next, so the single level does not read
        as the whole app. */
     .ev-soon {
@@ -85,6 +103,18 @@
       margin: 30px 0 18px; font-size: 16px; line-height: 1.7; color: var(--ink-faint);
     }
     .ev-foot a { color: var(--primary); }
+    /* The clips are machine-voiced, so a learner who hears a wrong character
+       is a better check than any tool — provided they can reach someone. */
+    .ev-report {
+      margin-top: 18px; padding: 14px 16px; border-radius: 12px;
+      background: var(--line-soft); font-size: 17px; color: var(--ink-soft);
+    }
+    .ev-report a {
+      display: block; margin-top: 10px; font-weight: 600;
+      /* Its own line: inline in the sentence, 375px cuts the address in half. */
+      white-space: nowrap; overflow-x: auto;
+    }
+    .ev-report span { display: block; margin-top: 7px; color: var(--ink); }
   </style>
 </head>
 <body>
@@ -108,6 +138,7 @@
   <h1>The Chinese you need today.</h1>
   <p class="lx-lede">Not classroom Chinese — the market, the clinic, the landlord, the post office, the kindergarten gate. You listen and you choose. You are never asked to read a character, and every phrase has a real recording you can copy.</p>
   <p class="lx-lede-zh">不是課堂中文，是菜市場、診所、房東、郵局、幼兒園門口會用到的那些話。只靠聽和意思作答，<b>完全不需要認字</b>。每回合 8 題，答錯的明天再出現。</p>
+  <p class="ev-who">Open to anyone living in Taiwan who wants the Chinese of ordinary days — whether you arrived last month or years ago, whether you are working, studying, raising children here, or keeping someone company while they do. Teachers welcome too: this is the practical half of the Chinese you have been drilling. No class to join, no sign-up, nothing to pay.<span>想學生活中文的人都可以用，不限身分。</span></p>
 
   <p class="lx-loading" id="lxLoading">Loading…</p>
 
@@ -121,15 +152,25 @@
         <span class="lx-lvstat">loading…</span>
       </span>
     </button>
+    <button type="button" class="lx-lv lx-lv--i" id="lxCard-out-and-about">
+      <span class="lx-lv-emoji">🛵</span>
+      <span class="lx-lv-body">
+        <span class="lx-lv-name">Out and about <b>生活</b></span>
+        <span class="lx-lv-desc">The market, the food counter, the drinks shop, directions, buses, the convenience store, and the weather.</span>
+        <span class="lx-bar"><i></i></span>
+        <span class="lx-lvstat">loading…</span>
+      </span>
+    </button>
   </div>
 
   <div class="ev-soon">
     <b>Four levels, one at a time</b>
-    Essentials is ready now. The next three are being written — tell Luke if the
-    level you need should come sooner.
+    Essentials and Out and about are ready now. The last two are being written.
+    If the level you need should come sooner, say so to whoever gave you this
+    address.
     <ol>
       <li class="on">Essentials — hello, thank you, numbers, “I don’t understand”</li>
-      <li>Out and about — shopping, ordering food, buses, directions</li>
+      <li class="on">Out and about — shopping, ordering food, buses, directions</li>
       <li>Settling in — the doctor, renting, post office and bank, your phone, school for the children</li>
       <li>Fitting in — neighbors, phone calls, looking for work</li>
     </ol>
@@ -138,6 +179,13 @@
   <p class="ev-foot">
     Add this to your home screen and it works without a signal.
     Tap <b>🎙 Say it</b> after any answer to record yourself and compare.
+  </p>
+  <p class="ev-foot ev-report">
+    Heard a recording that sounds wrong, or a phrase that is not what a
+    Taiwanese person would really say? The voices are computer-generated and
+    they do get characters wrong — one email from you fixes it for everyone.
+    <a href="mailto:luke@mycultureconnect.org?subject=Everyday%20Mandarin%20%E2%80%94%20correction">✉ luke@mycultureconnect.org</a>
+    <span>發音怪怪的，或這句話台灣人其實不會這樣講？請寫信告訴我們，一封信就能幫到所有人。</span>
   </p>
 </section>
 
@@ -195,7 +243,8 @@ window.__LEARN_CONFIG__ = {
   // No Google Sheet. The monthly submission is the teachers' assessment;
   // nobody here has homework to hand in.
   banks: [
-    { key: 'essentials', url: '/everyday/data/essentials.json' }
+    { key: 'essentials', url: '/everyday/data/essentials.json' },
+    { key: 'out-and-about', url: '/everyday/data/out-and-about.json' }
   ]
 };
 </script>
