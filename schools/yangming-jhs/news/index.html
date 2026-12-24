@@ -64,77 +64,36 @@
   .lead-zh{margin-top:14px;font-size:19px;color:var(--ink-soft);font-weight:500;line-height:1.65;}
   @media (min-width:720px){ .lead-zh{ font-size:22px; } }
 
-  /* Story card grid */
-  .news-grid{
-    display:grid;grid-template-columns:1fr;gap:30px;
-  }
-  @media (min-width:880px){ .news-grid{ grid-template-columns:1fr 1fr;gap:32px; } }
-
-  .news-card{
-    background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
-    box-shadow:var(--shadow-sm);
-    transition:transform .25s, box-shadow .25s, border-color .25s;
-    border-top:8px solid var(--blue);
-    display:flex;flex-direction:column;text-decoration:none;color:inherit;
-  }
-  .news-card:nth-child(2){border-top-color:var(--olive);}
-  .news-card:nth-child(3){border-top-color:var(--red);}
-  .news-card:nth-child(4){border-top-color:var(--sun);}
-  .news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--blue);color:inherit;}
-
-  .news-card__img{
-    aspect-ratio:16/10;background:var(--blue-soft);overflow:hidden;
-  }
-  .news-card__img img{width:100%;height:100%;object-fit:cover;}
-  .news-card__body{padding:28px 30px 32px;display:flex;flex-direction:column;flex:1;}
-  @media (min-width:720px){ .news-card__body{ padding:34px 36px 36px; } }
-
-  .news-card__tag{
-    font-family:'Playfair Display',serif;
-    color:var(--red);font-size:14px;font-weight:700;letter-spacing:3px;
-    text-transform:uppercase;margin-bottom:8px;
-  }
-  @media (min-width:720px){ .news-card__tag{ font-size:16px; } }
-  .news-card:nth-child(2) .news-card__tag{color:var(--olive-deep);}
-  .news-card:nth-child(3) .news-card__tag{color:var(--blue);}
-  .news-card:nth-child(4) .news-card__tag{color:var(--sun-deep);}
-
-  .news-card h3{
-    font-family:'Playfair Display',serif;
-    font-size:28px;font-weight:700;color:var(--blue-deep);line-height:1.2;
-  }
-  @media (min-width:720px){ .news-card h3{ font-size:34px; } }
-  .news-card h3 .h3-zh{
-    display:block;font-size:19px;color:var(--ink);font-weight:600;
-    margin-top:8px;letter-spacing:.5px;line-height:1.4;
-  }
-  @media (min-width:720px){ .news-card h3 .h3-zh{ font-size:22px; } }
-
-  .news-card__date{
-    font-size:14px;color:var(--ink-soft);letter-spacing:1px;
-    margin-top:14px;font-weight:600;
-  }
-  @media (min-width:720px){ .news-card__date{ font-size:16px; } }
-
-  .news-card__hook{
-    font-size:18px;color:var(--ink);margin-top:16px;line-height:1.65;
-  }
-  @media (min-width:720px){ .news-card__hook{ font-size:20px; } }
-  .news-card__hook-zh{
-    font-size:16px;color:var(--ink-soft);margin-top:12px;
-    padding-top:12px;border-top:1px dashed var(--line);
-    line-height:1.7;
-  }
-  @media (min-width:720px){ .news-card__hook-zh{ font-size:18px; } }
-
-  .news-card__cta{
-    margin-top:auto;padding-top:20px;
-    font-family:'Playfair Display',serif;
-    color:var(--red);font-size:17px;font-weight:700;letter-spacing:1px;
-  }
-  @media (min-width:720px){ .news-card__cta{ font-size:19px; } }
-  .news-card__cta::after{content:" →";transition:margin-left .2s;display:inline-block;}
-  .news-card:hover .news-card__cta::after{margin-left:6px;}
+  /* Latest story (large) + 3-column grid */
+  .news-list{padding:44px 0 64px;}
+  .feat{display:grid;grid-template-columns:1fr;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:40px;color:inherit;text-decoration:none;transition:transform .22s,box-shadow .22s;}
+  .feat:hover{transform:translateY(-3px);box-shadow:0 26px 50px -18px rgba(12,46,107,.36);color:inherit;}
+  .feat__img{position:relative;aspect-ratio:16/11;background:var(--blue-soft);overflow:hidden;}
+  .feat__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .feat__b{padding:28px 26px 32px;display:flex;flex-direction:column;justify-content:center;}
+  @media (min-width:820px){.feat{grid-template-columns:1.05fr 1fr;}.feat__img{aspect-ratio:auto;min-height:400px;}.feat__b{padding:32px 36px 34px;}}
+  .feat__date{font-size:17px;font-weight:700;letter-spacing:.06em;color:var(--red);}
+  .feat__t{font-family:'Playfair Display','PingFang TC',serif;font-size:32px;font-weight:700;color:var(--blue-deep);margin-top:8px;line-height:1.2;}
+  .feat__t small{display:block;font-family:'PingFang TC','Microsoft JhengHei',sans-serif;font-size:21px;color:var(--ink-soft);font-weight:600;margin-top:8px;line-height:1.45;}
+  .feat__p{font-size:20px;color:var(--ink);margin-top:14px;line-height:1.6;}
+  .feat__zh{font-size:18px;color:var(--ink-soft);margin-top:10px;line-height:1.7;}
+  .feat__cta{margin-top:18px;font-family:'Playfair Display',serif;font-weight:700;color:var(--red);font-size:20px;}
+  .news-grid{display:grid;grid-template-columns:1fr;gap:24px;}
+  @media (min-width:600px){.news-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (min-width:920px){.news-grid{grid-template-columns:repeat(3,1fr);}}
+  .ncard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:transform .22s,box-shadow .22s;}
+  .ncard:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:inherit;}
+  .ncard__img{aspect-ratio:16/11;background:var(--blue-soft);overflow:hidden;}
+  .ncard__img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ncard__b{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column;border-left:5px solid var(--blue);}
+  .ncard:nth-child(4n+2) .ncard__b{border-left-color:var(--olive);}
+  .ncard:nth-child(4n+3) .ncard__b{border-left-color:var(--red);}
+  .ncard:nth-child(4n) .ncard__b{border-left-color:var(--sun);}
+  .ncard__date{font-size:17px;font-weight:700;color:var(--red);line-height:1.5;}
+  .ncard__t{font-family:'Playfair Display','PingFang TC',serif;font-size:25px;font-weight:700;color:var(--blue-deep);line-height:1.25;margin-top:6px;}
+  .ncard__t small{display:block;font-family:'PingFang TC','Microsoft JhengHei',sans-serif;font-size:19px;color:var(--ink-soft);font-weight:600;margin-top:7px;line-height:1.5;}
+  .ncard__cta{margin-top:auto;padding-top:16px;font-family:'Playfair Display',serif;color:var(--red);font-weight:700;font-size:19px;}
+  @media (min-width:720px){.feat__t{font-size:38px;}.feat__t small{font-size:23px;}.feat__p{font-size:21px;}.feat__zh,.feat__date,.ncard__date{font-size:19px;}}
 
   footer{
     text-align:center;padding:40px 24px;font-size:15px;color:var(--ink-soft);line-height:1.65;
@@ -248,257 +207,183 @@ img.ymj-hero__logo{
 </header>
 
 
-<!-- ===== I. Intro ===== -->
-<section>
+<!-- ===== News: latest story on top, the rest in a 3-column grid =====
+     加新聞：新的一則放進 .feat，原本 .feat 那則改成 .ncard 移到 .news-grid 第一張 -->
+<section class="news-list">
   <div class="wrap">
-    <div class="sec__no">I.</div>
-    <h2 class="sec__title">School News</h2>
-    <div class="sec__title-zh">新聞與報導 · 陽明國中近期校園紀事</div>
-    <div class="sec__rule"></div>
-
-    <p class="lead">From international video classes to guest speakers and student showcases &mdash; recent moments from Yangming's classrooms and stages.</p>
-    <p class="lead-zh">從跨國視訊課程、特別講座，到學生文化展演——這裡記錄陽明國中最近發生的事。</p>
-  </div>
-</section>
-
-<!-- ===== II. News Grid ===== -->
-<section>
-  <div class="wrap">
-    <div class="sec__no">II.</div>
-    <h2 class="sec__title">Recent Reports</h2>
-    <div class="sec__title-zh">近期報導</div>
-    <div class="sec__rule"></div>
+    <a href="read-aloud-leon/" class="feat">
+      <div class="feat__img"><img src="../photos/news/read-aloud-leon.jpg" alt="Leon 站在陽明國中司令台上用英文朗讀 Keep Trying"></div>
+      <div class="feat__b">
+        <div class="feat__date">2026.12.24 · Latest</div>
+        <h2 class="feat__t">Keep Trying<small>Read Aloud｜第一位朗讀聲樂家登場！</small></h2>
+        <p class="feat__p">Leon stepped onto the stage at the flag-raising ceremony and read “Keep Trying” in English to the whole school.</p>
+        <p class="feat__zh">全校都聽你說！Leon 在升旗典禮勇敢站上司令台，用英文朗讀「Keep Trying」，為陽明國中 Read Aloud 活動揭開序幕。</p>
+        <span class="feat__cta">Watch and read along →</span>
+      </div>
+    </a>
 
     <div class="news-grid">
-
-      <a href="read-aloud-leon/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/read-aloud-leon.jpg" alt="Leon 站在陽明國中司令台上用英文朗讀 Keep Trying"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Read Aloud · 全校都聽你說</div>
-          <h3>Keep Trying<span class="h3-zh">Read Aloud｜第一位朗讀聲樂家登場！</span></h3>
-          <div class="news-card__date">December 24, 2026 &middot; 2026 年 12 月 24 日</div>
-          <p class="news-card__hook">Leon stepped onto the stage at the flag-raising ceremony and read “Keep Trying” in English to the whole school.</p>
-          <p class="news-card__hook-zh">全校都聽你說！Leon 在升旗典禮勇敢站上司令台，用英文朗讀「Keep Trying」，為陽明國中 Read Aloud 活動揭開序幕。</p>
-          <span class="news-card__cta">Watch and read along</span>
+      <a href="art-history-talk/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/art-talk-title.jpg" alt="白適銘教授站在演講題目投影片前：美的傳奇／傳奇的美：藝術家是天才，還是瘋子？"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.12.18</div>
+          <h3 class="ncard__t">Genius or Madman?<small>跨越 48 年的師生情誼，一場美的知性饗宴</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="art-history-talk/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/art-talk-title.jpg" alt="白適銘教授站在演講題目投影片前：美的傳奇／傳奇的美：藝術家是天才，還是瘋子？"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Alumni & Arts · 校友講座</div>
-          <h3>Genius or Madman?<span class="h3-zh">跨越 48 年的師生情誼，一場美的知性饗宴</span></h3>
-          <div class="news-card__date">December 18, 2026 &middot; 2026 年 12 月 18 日</div>
-          <p class="news-card__hook">Art historian Professor Pai Shih-Ming returned to Yangming and met former teachers again after 48 years.</p>
-          <p class="news-card__hook-zh">白適銘教授重返母校陽明國中，談「藝術家是天才，還是瘋子？」，並與 48 年前的導師重逢。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="anniversary-relay/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/anniversary-relay-runners.jpg" alt="穿著黃色號碼背心的親師大隊接力選手合影"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.12.17</div>
+          <h3 class="ncard__t">Grown-Ups, On Your Marks!<small>校慶運動會系列報導｜趣味競賽＆親師大隊接力</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="anniversary-relay/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/anniversary-relay-runners.jpg" alt="穿著黃色號碼背心的親師大隊接力選手合影"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">School Anniversary · 校慶運動會</div>
-          <h3>Grown-Ups, On Your Marks!<span class="h3-zh">校慶運動會系列報導｜趣味競賽＆親師大隊接力</span></h3>
-          <div class="news-card__date">December 17, 2026 &middot; 2026 年 12 月 17 日</div>
-          <p class="news-card__hook">Teachers and parents raced around the track while the whole school cheered them on.</p>
-          <p class="news-card__hook-zh">運動會不只是孩子的舞台！師長和爸媽忘情奔跑，全校圍在操場邊尖叫喝采。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="anniversary-opening/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/anniversary-wushu-duo.jpg" alt="陽明武術隊兩位隊員在校慶運動會開幕表演劍術"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.12.13</div>
+          <h3 class="ncard__t">Happy Birthday, Yangming!<small>校慶運動會系列報導｜開幕表演＆二年級創意進場</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="anniversary-opening/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/anniversary-wushu-duo.jpg" alt="陽明武術隊兩位隊員在校慶運動會開幕表演劍術"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">School Anniversary · 校慶運動會</div>
-          <h3>Happy Birthday, Yangming!<span class="h3-zh">校慶運動會系列報導｜開幕表演＆二年級創意進場</span></h3>
-          <div class="news-card__date">December 13, 2026 &middot; 2026 年 12 月 13 日</div>
-          <p class="news-card__hook">The wushu team opened the anniversary sports day, and every eighth-grade class paraded in with a birthday wish.</p>
-          <p class="news-card__hook-zh">陽明國中生日快樂！帥氣的陽明武術隊揭開序幕，二年級各班用創意進場送上祝福。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="new-zealand-2027/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" style="object-fit:contain;background:#efd79c" src="../photos/news/nz-2027-poster.jpg" alt="紐西蘭遊學說明會海報：2027 暑假紐西蘭遊學八月團，7/29 至 8/19"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.12.05</div>
+          <h3 class="ncard__t">The Perfect Final Chapter<small>國中生涯完美最終話：會考後的紐西蘭冒險</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="new-zealand-2027/" class="news-card">
-        <div class="news-card__img"><img style="object-fit:contain;background:#efd79c" src="../photos/news/nz-2027-poster.jpg" alt="紐西蘭遊學說明會海報：2027 暑假紐西蘭遊學八月團，7/29 至 8/19"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">International Education · 國際教育</div>
-          <h3>The Perfect Final Chapter<span class="h3-zh">國中生涯完美最終話：會考後的紐西蘭冒險</span></h3>
-          <div class="news-card__date">December 5, 2026 &middot; 2026 年 12 月 5 日</div>
-          <p class="news-card__hook">Yangming is planning a 22-day New Zealand study trip for summer 2027, with homestays and local school visits.</p>
-          <p class="news-card__hook-zh">陽明國中 2027 暑假紐西蘭遊學團：22 天、寄宿家庭、走進當地公立學校。國三同學優先報名。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="integrity-class/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/integrity-class-group.jpg" alt="誠信公民課全體師生與來賓在教室合影，手持誠信治理、崇廉尚潔等標語牌"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.12.04</div>
+          <h3 class="ncard__t">Honesty Is a Superpower<small>推動品格教育！培養誠信公民新力量</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="integrity-class/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/integrity-class-group.jpg" alt="誠信公民課全體師生與來賓在教室合影，手持誠信治理、崇廉尚潔等標語牌"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Character Education · 品格教育</div>
-          <h3>Honesty Is a Superpower<span class="h3-zh">推動品格教育！培養誠信公民新力量</span></h3>
-          <div class="news-card__date">December 4, 2026 &middot; 2026 年 12 月 4 日</div>
-          <p class="news-card__hook">University students from NCUE came to Yangming to teach a class on honesty and good citizenship.</p>
-          <p class="news-card__hook-zh">彰化縣政府「誠信共學．廉能同行」走進陽明國中，彰師大公育系學生帶來一堂「誠信公民課」。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="david-martinez-2026/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/david-martinez-S__69001251.jpg" alt="Teacher David Martinez with principal and students at Yangming Junior High School entrance, June 2026"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.06</div>
+          <h3 class="ncard__t">From Chicago to Changhua<small>伊利諾大學音樂教育志工 David Martinez</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="david-martinez-2026/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/david-martinez-S__69001251.jpg" alt="Teacher David Martinez with principal and students at Yangming Junior High School entrance, June 2026"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">International Exchange · 國際交流</div>
-          <h3>From Chicago to Changhua<span class="h3-zh">伊利諾大學音樂教育志工 David Martinez</span></h3>
-          <div class="news-card__date">June 2026 &middot; 2026 年 6 月</div>
-          <p class="news-card__hook">A music educator from the University of Illinois came to Yangming for one month — and somewhere between teaching Dragon Boat customs and learning Mandarin, decided he wasn't ready to go home.</p>
-          <p class="news-card__hook-zh">伊利諾大學音樂教育畢業生 David Martinez，在陽明度過精彩六月。教完端午節、學了中文，他決定還沒準備好離開台灣。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="cap-perfect-scores/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" style="object-position:top;" src="../photos/news/cap-perfect-scores-2026.jpg" alt="Yangming Junior High celebrates three students who earned perfect scores on the 2026 CAP junior-high exam"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.05</div>
+          <h3 class="ncard__t">Three Perfect Scores<small>會考滿級分捷報 · 三位國三同學奪滿級分</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="cap-perfect-scores/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/cap-perfect-scores-2026.jpg" alt="Yangming Junior High celebrates three students who earned perfect scores on the 2026 CAP junior-high exam"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Achievement · 校園榮耀</div>
-          <h3>Three Perfect Scores<span class="h3-zh">會考滿級分捷報 · 三位國三同學奪滿級分</span></h3>
-          <div class="news-card__date">May 2026 Exam &middot; 2026 年 5 月國中教育會考</div>
-          <p class="news-card__hook">Three Yangming ninth-graders reached the very top of Taiwan's national junior-high exam (the CAP) — a perfect score across every subject. The whole campus celebrates.</p>
-          <p class="news-card__hook-zh">陽明三位國三同學在國中教育會考拿下「滿級分」——每一科都是最高等級。全校師生同賀。（內含「會考英文怎麼說」小教室）</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="nmu-practicum-2026/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/nmu-principal-group.jpg" alt="NMU student teachers Mila and Hannah with Principal Chang Yao-Chung at Yangming Junior High School"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.05.07–29</div>
+          <h3 class="ncard__t">Welcome to Yangming<small>北密西根大學實習老師 Mila 與 Hannah</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="nmu-practicum-2026/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/nmu-principal-group.jpg" alt="NMU student teachers Mila and Hannah with Principal Chang Yao-Chung at Yangming Junior High School"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">International Exchange · 國際交流</div>
-          <h3>Welcome to Yangming<span class="h3-zh">北密西根大學實習老師 Mila 與 Hannah</span></h3>
-          <div class="news-card__date">May 7–29, 2026 &middot; 2026 年 5 月</div>
-          <p class="news-card__hook">Two student teachers from Northern Michigan University spent three weeks in Yangming's classrooms — from observation to co-teaching to leading a class of their own.</p>
-          <p class="news-card__hook-zh">兩位來自美國北密西根大學的實習老師，在陽明國中度過三週——從觀課、協同教學，到獨立授課。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="summer-2026-enrichment/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" style="object-position:top;" src="../photos/news/enrichment-program-poster.jpg" alt="Yangming 2026 enrichment program recruitment poster"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.05</div>
+          <h3 class="ncard__t">A Summer of Possibility<small>陽明多元培訓課程 · 115 學年度招生中</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="summer-2026-enrichment/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/enrichment-program-poster.jpg" alt="Yangming 2026 enrichment program recruitment poster"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Programs · 多元課程</div>
-          <h3>A Summer of Possibility<span class="h3-zh">陽明多元培訓課程 · 115 學年度招生中</span></h3>
-          <div class="news-card__date">May 2026 &middot; 2026 年 5 月公告</div>
-          <p class="news-card__hook">Four enrichment tracks open this summer — 9th-grade science camp, bilingual medicine, classical Chinese literacy, and advanced English. Plus a May 28 info session with an NTU Medical alumna.</p>
-          <p class="news-card__hook-zh">這個暑假四門培訓課程：國三科學營、雙語醫學、國文素養、進階英文。5/28 說明會 + 台大醫校友古駿綺座談。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="3x3-basketball/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/basketball-3x3-02.jpg" alt="Yangming 8th grade 3x3 inter-class basketball tournament"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.04.29</div>
+          <h3 class="ncard__t">Friday at the 3-Pointer<small>二年級 3x3 班際籃球賽</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="3x3-basketball/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/basketball-3x3-02.jpg" alt="Yangming 8th grade 3x3 inter-class basketball tournament"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Community Sport · 校園體育</div>
-          <h3>Friday at the 3-Pointer<span class="h3-zh">二年級 3x3 班際籃球賽</span></h3>
-          <div class="news-card__date">April 29, 2026 &middot; 2026 年 4 月 29 日</div>
-          <p class="news-card__hook">Eight winning teams. Two divisions. One Yangming tradition that fills the courtyard every spring.</p>
-          <p class="news-card__hook-zh">八支勝出的隊伍、兩個組別、一個每年春天都讓陽明操場熱鬧起來的校園傳統。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="career-portfolio-design/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/gate-art-02.jpg" alt="Yangming career portfolio cover design contest"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.04.23</div>
+          <h3 class="ncard__t">Cover Designed by a Seventh-Grader<small>114 學年度生涯檔案封面設計競賽</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="career-portfolio-design/" class="news-card">
-        <div class="news-card__img"><img src="../photos/gate-art-02.jpg" alt="Yangming career portfolio cover design contest"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Student Creative · 學生創作</div>
-          <h3>Cover Designed by a Seventh-Grader<span class="h3-zh">114 學年度生涯檔案封面設計競賽</span></h3>
-          <div class="news-card__date">April 23, 2026 &middot; 2026 年 4 月 23 日</div>
-          <p class="news-card__hook">Yangming asked every 7th-grader to design the cover of their own three-year career portfolio. 36 entries earned awards across three tiers.</p>
-          <p class="news-card__hook-zh">陽明邀請每一位七年級孩子，親手設計三年生涯檔案的封面。36 件作品分三個級別獲獎。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="science-fair-23-streak/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" style="object-fit:contain;" src="../photos/news/science-fair-2026.jpg" alt="Yangming Junior High wins 5 first places at the 66th Changhua County Science Fair"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.04.09</div>
+          <h3 class="ncard__t">23 Years and Counting<small>彰化縣科展 23 連霸 · 第 66 屆奪五個第一</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="science-fair-23-streak/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/science-fair-2026.jpg" alt="Yangming Junior High wins 5 first places at the 66th Changhua County Science Fair"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Achievement · 校園榮耀</div>
-          <h3>23 Years and Counting<span class="h3-zh">彰化縣科展 23 連霸 · 第 66 屆奪五個第一</span></h3>
-          <div class="news-card__date">April 9, 2026 &middot; 2026 年 4 月 9 日</div>
-          <p class="news-card__hook">Five first-place subjects, two team awards, and a county-championship streak that has now stretched across an entire generation of students.</p>
-          <p class="news-card__hook-zh">五個科目第一名、兩座團體獎、一條延伸跨越一整個世代學生的縣級連霸紀錄。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="wushu-world-gold/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/wushu-gold-medal.jpg" alt="Yangming wushu team student wins gold at the 2026 World Junior Wushu Championships"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.04.01</div>
+          <h3 class="ncard__t">World-Class Tai Chi<small>武術隊蕭彥煣同學奪世界青少年金牌</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="wushu-world-gold/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/wushu-gold-medal.jpg" alt="Yangming wushu team student wins gold at the 2026 World Junior Wushu Championships"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Sport &middot; World Stage · 體育 · 世界舞台</div>
-          <h3>World-Class Tai Chi<span class="h3-zh">武術隊蕭彥煣同學奪世界青少年金牌</span></h3>
-          <div class="news-card__date">April 1, 2026 &middot; 2026 年 4 月 1 日</div>
-          <p class="news-card__hook">A Yangming 8th-grader represented Taiwan at the 2026 World Junior Wushu Championships in Tianjin — and brought home a gold medal in tai chi.</p>
-          <p class="news-card__hook-zh">陽明二年級學生代表台灣赴中國天津，於 2026 世界青少年武術錦標賽奪下太極拳金牌。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="taekwondo-city-cup/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/taekwondo-citycup.jpg" alt="Yangming Junior High taekwondo team at the 2026 Taichung City Cup"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026.03.17</div>
+          <h3 class="ncard__t">A Strong Day in Taichung<small>跆拳隊台中城市盃 3 金 2 銀 8 銅</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="taekwondo-city-cup/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/taekwondo-citycup.jpg" alt="Yangming Junior High taekwondo team at the 2026 Taichung City Cup"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Sport · 體育</div>
-          <h3>A Strong Day in Taichung<span class="h3-zh">跆拳隊台中城市盃 3 金 2 銀 8 銅</span></h3>
-          <div class="news-card__date">March 17, 2026 &middot; 2026 年 3 月 17 日</div>
-          <p class="news-card__hook">A long bus ride to Taichung. Thirteen medals back. Three of them gold.</p>
-          <p class="news-card__hook-zh">一趟到台中的長途車。十三面獎牌帶回花壇。其中三面是金。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="melanie-diplomats/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/melanie-class-02.jpg" alt="Thank-you screen from the final online class with Teacher Melanie"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2026 Spring · 春季</div>
+          <h3 class="ncard__t">Thank You, Teacher Melanie<small>外交小尖兵視訊課程圓滿落幕</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="melanie-diplomats/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/melanie-class-02.jpg" alt="Thank-you screen from the final online class with Teacher Melanie"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">International Class · 國際課程</div>
-          <h3>Thank You, Teacher Melanie<span class="h3-zh">外交小尖兵視訊課程圓滿落幕</span></h3>
-          <div class="news-card__date">Spring 2026 &middot; 2026 春季</div>
-          <p class="news-card__hook">A cross-Pacific season of online classes with Teacher Melanie in New York — and the team that made every Wednesday afternoon possible.</p>
-          <p class="news-card__hook-zh">一段跨海與紐約 Melanie 老師的視訊學習旅程，以及讓每堂課都能順利進行的幕後團隊。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="personal-branding/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/personal-branding-leon-dave.jpg" alt="Guest speakers Leon (Canada) and David (USA) at the personal-branding talk, Yangming Junior High School"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">2025.11.10</div>
+          <h3 class="ncard__t">A Personal-Branding Morning &mdash; and a Cultural Showcase<small>個人品牌講座暨文化展演</small></h3>
+          <span class="ncard__cta">Read the full story →</span>
         </div>
       </a>
 
-      <a href="personal-branding/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/personal-branding-leon-dave.jpg" alt="Guest speakers Leon (Canada) and David (USA) at the personal-branding talk, Yangming Junior High School"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Guest Speakers · 國際講座</div>
-          <h3>A Personal-Branding Morning &mdash; and a Cultural Showcase<span class="h3-zh">個人品牌講座暨文化展演</span></h3>
-          <div class="news-card__date">November 10, 2025 &middot; 2025 年 11 月 10 日</div>
-          <p class="news-card__hook">Two international guest speakers, a school-wide talk on personal branding, and a student showcase that ran from harmonica music to martial arts.</p>
-          <p class="news-card__hook-zh">兩位國際講者、一場關於「個人品牌」的講座、再加上一場從口琴到武術的學生展演——一個豐富的早晨。</p>
-          <span class="news-card__cta">Read the full story</span>
+      <a href="music-tradition/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/gate-art-01.jpg" alt="Yangming Junior High music traditions feature"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">School Feature &middot; 校園特寫</div>
+          <h3 class="ncard__t">The Music You Hear Down the Hall<small>陽明的口琴隊與國樂團</small></h3>
+          <span class="ncard__cta">Read the feature →</span>
         </div>
       </a>
 
-      <a href="music-tradition/" class="news-card">
-        <div class="news-card__img"><img src="../photos/gate-art-01.jpg" alt="Yangming Junior High music traditions feature"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Feature · 校園特寫</div>
-          <h3>The Music You Hear Down the Hall<span class="h3-zh">陽明的口琴隊與國樂團</span></h3>
-          <div class="news-card__date">School Feature &middot; 校園特寫</div>
-          <p class="news-card__hook">Two ensembles, one Yangming tradition that gets passed from older students to younger ones every year.</p>
-          <p class="news-card__hook-zh">兩支聲音不同的隊伍，一個由大孩子交給小孩子的陽明傳統。</p>
-          <span class="news-card__cta">Read the feature</span>
+      <a href="diplomatic-ambassadors/" class="ncard">
+        <div class="ncard__img"><img loading="lazy" src="../photos/news/melanie-class-01.jpg" alt="Yangming Diplomatic Pioneers program feature"></div>
+        <div class="ncard__b">
+          <div class="ncard__date">School Feature &middot; 校園特寫</div>
+          <h3 class="ncard__t">The Diplomatic Pioneers<small>外交小尖兵 · 國際教育旗艦</small></h3>
+          <span class="ncard__cta">Read the feature →</span>
         </div>
       </a>
-
-      <a href="diplomatic-ambassadors/" class="news-card">
-        <div class="news-card__img"><img src="../photos/news/melanie-class-01.jpg" alt="Yangming Diplomatic Pioneers program feature"></div>
-        <div class="news-card__body">
-          <div class="news-card__tag">Feature · 校園特寫</div>
-          <h3>The Diplomatic Pioneers<span class="h3-zh">外交小尖兵 · 國際教育旗艦</span></h3>
-          <div class="news-card__date">School Feature &middot; 校園特寫</div>
-          <p class="news-card__hook">Yangming's flagship international-education program — the one that takes 13-year-olds out of Changhua and into conversations with the rest of the world.</p>
-          <p class="news-card__hook-zh">把陽明 13 歲的孩子帶離彰化、進入跟世界對話的國際教育旗艦課程。</p>
-          <span class="news-card__cta">Read the feature</span>
-        </div>
-      </a>
-
     </div>
   </div>
 </section>
@@ -507,7 +392,7 @@ img.ymj-hero__logo{
 /* reveal-fx */
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var sel='.course,.unit,.pillar,.card,.vc,.sw,.lcard,.lesson,.sem__label,.gate-figure,.quote,.playlist-block,.news-grid>a,.gallery img';
+  var sel='.course,.unit,.pillar,.card,.vc,.sw,.lcard,.lesson,.sem__label,.gate-figure,.quote,.playlist-block,.feat,.news-grid>a,.gallery img';
   var els=[].slice.call(document.querySelectorAll(sel));
   if(!els.length)return;
   els.forEach(function(el){el.classList.add('rvl');});
