@@ -142,7 +142,7 @@
           <button class="big blue" id="bName">Say the name</button>
           <button class="big sun" id="bSound">${snd ? 'Say the sound' : 'Hear the words'}</button>
         </div>
-        <div class="chips">${words.map(w => `<button class="chip" data-w="${w}">${kw(w,l)}</button>`).join('')}</div>
+        <div class="chips">${words.map(w => `<button class="chip pchip" data-w="${w}">${PICS[w] ? `<span class="pic">${PICS[w]}</span>` : ''}<span>${kw(w,l)}</span></button>`).join('')}</div>
         <div class="row"><a class="big soft" style="text-decoration:none" href="#/trace/${l}">Trace ${l.toUpperCase()}${l}</a></div>
       </div>
       <div class="pager">
