@@ -162,6 +162,9 @@ h2{font-family:var(--serif);font-size:62px;font-weight:700;line-height:1.1;color
 #ctl button:hover{background:rgba(240,167,34,.9)}
 #ctl #count{background:rgba(20,20,20,.55);padding:12px 16px;border-radius:22px;min-width:76px;text-align:center}
 #ctl{transition:opacity .5s}
+#ctl a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:22px;background:rgba(20,20,20,.55);color:#fff;font:600 15px var(--sans);text-decoration:none;white-space:nowrap}
+#ctl a:hover{background:rgba(20,20,20,.8)}
+@media (max-width:480px){#ctl{right:10px;gap:5px}#ctl #count{min-width:0;padding:12px 11px}#ctl a{padding:0 13px;font-size:14px}}
 body.idle #ctl{opacity:0}
 body.idle{cursor:none}
 #hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(20,20,20,.62);color:#fff;font:500 15px var(--sans);padding:10px 18px;border-radius:22px;z-index:5;transition:opacity .6s}
@@ -332,9 +335,9 @@ body.idle{cursor:none}
     <li data-a="left" style="--d:4">Inter-class 3x3 basketball keeps every student active</li>
   </ul>
   <div class="row3">
-    <div data-a="up" style="--d:5"><div class="ph"><img src="img/wushu.jpg" alt=""></div><div class="cap">World Junior Wushu Championships, 2026</div></div>
-    <div data-a="up" style="--d:6"><div class="ph"><img src="img/tkd.jpg" alt=""></div><div class="cap">Taekwondo team, Taichung City Cup, 2026</div></div>
-    <div data-a="up" style="--d:7"><div class="ph"><img src="img/bball.jpg" alt=""></div><div class="cap">8th-grade 3x3 basketball, April 2026</div></div>
+    <div data-a="up" style="--d:5"><div class="ph"><img src="img/wushu-asia.jpg" alt=""></div><div class="cap">12th Asian Junior Wushu Championships</div></div>
+    <div data-a="up" style="--d:6"><div class="ph"><img src="img/tkd-comp.jpg" alt=""></div><div class="cap">Taekwondo team member in competition</div></div>
+    <div data-a="up" style="--d:7"><div class="ph"><img src="img/bball-campus.jpg" alt=""></div><div class="cap">Basketball on our campus courts</div></div>
   </div>
 </section>
 
@@ -425,6 +428,7 @@ body.idle{cursor:none}
   <span id="count">1 / 18</span>
   <button id="next" aria-label="Next slide">&#8594;</button>
   <button id="fs" aria-label="Full screen">&#9974;</button>
+  <a id="dl" href="Yangming-Junior-High-Introduction.pptx?v=20261225" download="Yangming-Junior-High-Introduction.pptx">&#8595; PowerPoint</a>
 </div>
 <div id="rotate">Turn your phone sideways for a larger view</div>
 <div id="hint">Use &#8592; &#8594;, click, or swipe to move between slides</div>
@@ -467,6 +471,7 @@ body.idle{cursor:none}
     else { document.exitFullscreen && document.exitFullscreen(); }
   };
   document.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&e.target.closest&&e.target.closest('a'))return;
     if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();next()}
     else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();prev()}
     else if(e.key==='Home')go(0); else if(e.key==='End')go(n-1);
