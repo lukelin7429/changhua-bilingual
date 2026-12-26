@@ -9,6 +9,23 @@ build.py are stamped by build.py itself (same shared function), so this is safe
 to run over the whole tree either way.
 
 Run it after changing anything under /assets/, then commit the touched HTML.
+
+Production is never at risk from a stale repo
+---------------------------------------------
+.github/workflows/deploy.yml runs this over the staged _site/ on every deploy,
+so what visitors are served always carries the right hash even when the repo
+copy has drifted. A mismatch between a committed ?v= and the file's contents is
+a tidiness problem, not an outage: don't report it as one.
+
+That matters because the drift LOOKS alarming. 4,000 pages pinned to a hash
+that no longer matches invites the conclusion that every visitor is getting a
+stale asset for up to four hours. They are not. Check what production actually
+serves (curl the page and read the ?v= it prints) before drawing that
+conclusion — the answer is already correct.
+
+What the drift does cost: `--check` exits 1, a local preview serves the old
+URL, and anyone auditing by hand loses an hour working out which of those two
+stories is true.
 """
 import argparse
 import sys

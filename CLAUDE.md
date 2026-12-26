@@ -70,6 +70,8 @@ Guided by  <CIEETRC 彰化縣國際教育暨英語教育資源中心→www.cieet
   2. `./tools/upload_en_audio.sh`：上傳到 R2（`audio/en/` 已 gitignore，mp3 不進 git）。
   3. commit 頁面＋manifest。
   沒上傳就推，按鈕會先 404 再退回機器聲。查不到的句子由 `assets/js/voice.js` 自動退回機器聲，不會啞掉。
+- 資產快取版本號（`/assets/*.css|js` 的 `?v=`）由 `tools/stamp_assets.py` 維護，內容 shasum 前 8 碼。改了 `/assets/` 底下的東西就跑一次並 commit。
+  **repo 裡的版本號過期 ≠ 線上壞掉**：deploy workflow 會對 `_site/` 再 stamp 一次，使用者拿到的永遠是對的。下判斷前先 curl 線上頁面看它實際印出的 `?v=`。
 - 每校客製，不複用模板
 - 🔴 **每頁都要有動感**（Luke 明確要求）。Hub 頁面分兩套動效引擎，新頁務必其一：
   - 套 hub chrome 的頁（首頁、`resources/*`）已吃 `assets/js/hub.js`（reveal selector 在 `initReveal()`，新類名要加進去）。
