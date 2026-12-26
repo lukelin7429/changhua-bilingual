@@ -106,6 +106,11 @@ FIXES = {
     # do not apply that sandhi at all — every 不 + 4th-tone word comes out bù.
     # Meijia gets it right.
     "不客氣": {"voice": "mac:Meijia"},
+
+    # 食材級。干/捲/打 在台灣這些詞裡各有固定讀法，語音預設挑的是另一個。
+    "干貝": {"say_as": "甘貝"},        # 干 gān (dried), not gàn
+    "小卷": {"say_as": "小捲"},        # 卷 juǎn (roll), not juàn — 小捲 is also a legal spelling
+    "一打": {"say_as": "一達"},        # 打 dá (a dozen), not dǎ (to hit)
 }
 
 

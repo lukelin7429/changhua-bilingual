@@ -25,6 +25,7 @@ BANKS = [
     ("out-and-about", pathlib.Path("everyday/data/out-and-about.json")),
     ("settling-in", pathlib.Path("everyday/data/settling-in.json")),
     ("fitting-in", pathlib.Path("everyday/data/fitting-in.json")),
+    ("market", pathlib.Path("everyday/data/market.json")),
 ]
 PAGE = pathlib.Path("fets/mandarin-challenge/audio-check/index.html")
 MANIFEST = pathlib.Path("learn/audio-manifest.json")

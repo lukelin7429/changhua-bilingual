@@ -95,6 +95,7 @@
      touching the shared sheet would churn the cache buster on three pages that
      do not use it. */
   .lx-lv--f { border-left-color: #6b4a86; }
+  .lx-lv--m { border-left-color: #3f7d4f; }
   .ev-soon {
       margin: 22px 0 0; padding: 15px 17px; border-radius: 12px;
       background: var(--line-soft); font-size: 17px; line-height: 1.65;
@@ -195,17 +196,27 @@
         <span class="lx-lvstat">loading…</span>
       </span>
     </button>
+    <button type="button" class="lx-lv lx-lv--m" id="lxCard-market">
+      <span class="lx-lv-emoji">🧺</span>
+      <span class="lx-lv-body">
+        <span class="lx-lv-name">Food and ingredients <b>食材</b></span>
+        <span class="lx-lv-desc">Fruit, vegetables, meat, fish, the seasoning shelf, and how to ask for the amount and the cut you want.</span>
+        <span class="lx-bar"><i></i></span>
+        <span class="lx-lvstat">loading…</span>
+      </span>
+    </button>
   </div>
 
   <div class="ev-soon">
-    <b>Four levels, one at a time</b>
-    All four are ready — 720 phrases in all. Work through them in order if you
+    <b>Five levels, one at a time</b>
+    All five are ready — 900 phrases in all. Work through them in order if you
     have just arrived; go straight to the one you need if you have not.
     <ol>
       <li class="on">Essentials — hello, thank you, numbers, “I don’t understand”</li>
       <li class="on">Out and about — shopping, ordering food, buses, directions</li>
       <li class="on">Settling in — the doctor, renting, the bank, your phone, school for the children</li>
       <li class="on">Fitting in — neighbors, invitations, opinions, feelings, work, customs, speaking up</li>
+      <li class="on">Food and ingredients — fruit, vegetables, meat, fish, seasoning, amounts and cuts</li>
     </ol>
   </div>
 
@@ -215,7 +226,7 @@
   </p>
   <p class="ev-save">
     <button type="button" id="evSave">⬇ Save all the audio</button>
-    <span id="evSaveNote">About 4&nbsp;MB, once. Do it on wi-fi and every
+    <span id="evSaveNote">About 5&nbsp;MB, once. Do it on wi-fi and every
     recording plays afterwards with no signal and no data at all.</span>
   </p>
   <p class="ev-foot ev-report">
@@ -284,7 +295,8 @@ window.__LEARN_CONFIG__ = {
     { key: 'essentials', url: '/everyday/data/essentials.json' },
     { key: 'out-and-about', url: '/everyday/data/out-and-about.json' },
     { key: 'settling-in', url: '/everyday/data/settling-in.json' },
-    { key: 'fitting-in', url: '/everyday/data/fitting-in.json' }
+    { key: 'fitting-in', url: '/everyday/data/fitting-in.json' },
+    { key: 'market', url: '/everyday/data/market.json' }
   ]
 };
 </script>
@@ -356,7 +368,7 @@ if ('serviceWorker' in navigator) {
             + (failed ? ' · ' + failed + ' could not be fetched' : '');
         }
 
-        // A phone on hotel wi-fi will not thank us for 720 parallel requests.
+        // A phone on hotel wi-fi will not thank us for 900 parallel requests.
         function worker() {
           if (i >= urls.length) return Promise.resolve();
           var u = urls[i++];

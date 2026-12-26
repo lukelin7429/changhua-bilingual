@@ -4,12 +4,12 @@
  * so a deploy is live immediately and no one ever runs a half-updated build.
  * Audio: cache-first and kept forever — the filenames are content hashes, so a
  * changed phrase gets a new name and the old file simply falls out of use.
- * The clips are deliberately NOT precached — that would be a 4 MB install on
+ * The clips are deliberately NOT precached — that would be a 5 MB install on
  * someone's mobile data before they have decided they want the app. They
  * arrive as they are played, and the page's "Save all the audio" button fills
  * the cache in one go for anyone who wants a copy to practice with offline.
  */
-var VERSION = 'v4';
+var VERSION = 'v5';
 var PREFIX = 'everyday-shell-';
 var SHELL = 'everyday-shell-' + VERSION;
 var AUDIO = 'mandarin-audio';           // unversioned: content-hashed filenames
@@ -25,6 +25,7 @@ var PRECACHE = [
   '/everyday/data/out-and-about.json',
   '/everyday/data/settling-in.json',
   '/everyday/data/fitting-in.json',
+  '/everyday/data/market.json',
   '/assets/logo/icon-192.png',
   '/assets/logo/icon-512.png',
 ];
