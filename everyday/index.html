@@ -96,6 +96,20 @@
      do not use it. */
   .lx-lv--f { border-left-color: #6b4a86; }
   .lx-lv--m { border-left-color: #3f7d4f; }
+
+    /* The test's doorway. Deliberately quieter than a level card: practice is
+       the daily thing, the test is occasional, and a button that shouts would
+       push people to measure instead of learn. */
+    .ev-test { margin: 26px 0 0; padding: 18px 20px; border-radius: 13px;
+      background: var(--line-soft); }
+    .ev-test b { display: block; color: var(--ink); font-size: 18px;
+      margin-bottom: 5px; }
+    .ev-test p { margin: 0 0 14px; font-size: 17px; line-height: 1.7;
+      color: var(--ink-soft); }
+    @media (min-width: 720px) { .ev-test p { font-size: 19px; } }
+    .ev-test button { font: inherit; font-size: 17px; font-weight: 600;
+      cursor: pointer; background: var(--primary); color: #fff; border: 0;
+      border-radius: 9px; padding: 13px 22px; }
   .ev-soon {
       margin: 22px 0 0; padding: 15px 17px; border-radius: 12px;
       background: var(--line-soft); font-size: 17px; line-height: 1.65;
@@ -207,6 +221,14 @@
     </button>
   </div>
 
+  <div class="ev-test" id="evTest" hidden>
+    <b>Test yourself 測驗</b>
+    <p>Twenty questions drawn from all five levels, scored, with a rank at the
+    end. It does not change your practice — take it whenever you want to see
+    where you stand.</p>
+    <button type="button" id="evTestGo">Start the test</button>
+  </div>
+
   <div class="ev-soon">
     <b>Five levels, one at a time</b>
     All five are ready — 900 phrases in all. Work through them in order if you
@@ -301,13 +323,44 @@ window.__LEARN_CONFIG__ = {
 };
 </script>
 <script src="/assets/js/say-it.js?v=8fa9f148"></script>
-<script src="/assets/js/learn-engine.js?v=2e935347"></script>
+<script src="/assets/js/quiz-mode.js?v=bb46f885"></script>
+<script src="/assets/js/learn-engine.js?v=883deb5f"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('/everyday/sw.js').catch(function () {});
   });
 }
+
+/* The test (assets/js/quiz-mode.js).
+ *
+ * The doorway stays hidden until the module has actually got its banks and
+ * manifest in hand. A button that opens a test with no questions in it is
+ * worse than no button, and someone on a bad connection should simply see
+ * the levels they came for.
+ */
+(function () {
+  var box = document.getElementById('evTest');
+  if (!box || !window.QuizMode) return;
+  QuizMode.configure({
+    banks: window.__LEARN_CONFIG__.banks,
+    audioBase: window.__LEARN_CONFIG__.audioBase,
+    manifestUrl: window.__LEARN_CONFIG__.manifestUrl,
+    mount: document.body,
+    // The home screen steps aside rather than scrolling away underneath.
+    onOpen: function () { document.getElementById('lxHome').classList.add('hidden'); },
+    onClose: function () {
+      document.getElementById('lxHome').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+  QuizMode.load().then(function () {
+    box.hidden = false;
+    document.getElementById('evTestGo').addEventListener('click', function () {
+      QuizMode.open();
+    });
+  }).catch(function () { box.hidden = true; });
+})();
 
 /* Save every clip for offline use.
  *

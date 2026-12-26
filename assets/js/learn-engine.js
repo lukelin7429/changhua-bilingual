@@ -554,6 +554,12 @@
 
   window.__LEARN__ = {
     state: function () { return state; },
-    reset: function () { state = blank(); save(); paintHome(); }
+    reset: function () { state = blank(); save(); paintHome(); },
+    /* Exported for quiz-mode.js. This rule has been copied by hand once
+     * already (assets/js/fet-bank-quiz.js) and the two drifted apart three
+     * separate times, each one shipping a round where the phrase sat on
+     * screen next to the option that repeated it. A third copy would have
+     * been a fourth bug, so the quiz borrows this one instead. */
+    phraseGivesAnswer: phraseGivesAnswer
   };
 })();

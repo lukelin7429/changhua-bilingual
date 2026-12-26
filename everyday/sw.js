@@ -9,7 +9,7 @@
  * arrive as they are played, and the page's "Save all the audio" button fills
  * the cache in one go for anyone who wants a copy to practice with offline.
  */
-var VERSION = 'v5';
+var VERSION = 'v6';
 var PREFIX = 'everyday-shell-';
 var SHELL = 'everyday-shell-' + VERSION;
 var AUDIO = 'mandarin-audio';           // unversioned: content-hashed filenames
@@ -21,6 +21,7 @@ var PRECACHE = [
   '/assets/css/learn.css',
   '/assets/js/learn-engine.js',
   '/assets/js/say-it.js',
+  '/assets/js/quiz-mode.js',
   '/everyday/data/essentials.json',
   '/everyday/data/out-and-about.json',
   '/everyday/data/settling-in.json',
@@ -86,7 +87,8 @@ self.addEventListener('fetch', function (e) {
       url.pathname.indexOf('/learn/audio-manifest.json') === 0 ||
       url.pathname.indexOf('/assets/css/learn.css') === 0 ||
       url.pathname.indexOf('/assets/js/learn-engine.js') === 0 ||
-      url.pathname.indexOf('/assets/js/say-it.js') === 0) {
+      url.pathname.indexOf('/assets/js/say-it.js') === 0 ||
+      url.pathname.indexOf('/assets/js/quiz-mode.js') === 0) {
     // Network first. Stale-while-revalidate would hand back the previous build
     // and only refresh afterwards, so every deploy landed one visit late — and
     // a visit that mixes a new page with the previous engine is simply broken.
